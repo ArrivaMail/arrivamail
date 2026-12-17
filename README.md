@@ -5,7 +5,7 @@
   </picture>
 </p>
 
-<h2 align="center">ArrivaMail: unlimited send mail. No daily limit. No monthly ceiling.</h2>
+<h2 align="center">ArrivaMail: Send unlimited emails. No daily limit. No monthly ceiling. Free sign up.</h2>
 <p align="center">Email infrastructure for AI agents. An inbox that sends, receives, and waits for the code or the reply.</p>
 
 <p align="center">

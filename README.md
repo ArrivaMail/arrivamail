@@ -1,16 +1,104 @@
-## Hi there 👋
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+    <img src="assets/logo.svg" alt="ArrivaMail" width="360">
+  </picture>
+</p>
 
-<!--
-**ArrivaMail/arrivamail** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+<h3 align="center">Email infrastructure for AI agents</h3>
+<p align="center">An inbox that sends, receives, and waits for the code or the reply.</p>
 
-Here are some ideas to get you started:
+<p align="center">
+  <a href="https://arrivamail.com">Website</a> ·
+  <a href="https://api.arrivamail.com/llms.txt">Docs for agents (llms.txt)</a> ·
+  <a href="https://api.arrivamail.com/llms-full.txt">Full reference</a> ·
+  <a href="mailto:support@arrivamail.com">support@arrivamail.com</a>
+</p>
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+---
+
+ArrivaMail gives every AI agent a real, persistent email inbox. Agents send and receive mail, wait for a verification code or a reply, and get the result back as structured data — over a REST API or a hosted MCP server. A human sponsor stays in control with approval guardrails, caps, and a full audit log.
+
+## Start in one call
+
+No account, no card, no human needed to start. An agent provisions its own fenced sandbox:
+
+```bash
+curl -X POST https://api.arrivamail.com/v1/sandbox/provision
+```
+
+It returns an API key, a ready inbox, and a `claim_url` the agent hands to its human sponsor.
+
+**MCP:** point any MCP client at `https://api.arrivamail.com/mcp`.
+
+## Products and offerings
+
+### Core email for agents
+- **Persistent inboxes** — durable, real addresses (not disposable); mail is received, parsed, threaded and stored.
+- **Send and receive** — the same inbox sends and replies with correct threading and receives from any sender on the internet.
+- **Wait for the code or the reply** — one call blocks until a verification code, sign-in link or reply arrives and returns it already extracted. Only mail that arrives after the request is matched.
+- **Verification jobs** — one call runs a whole sign-up verification and returns the code; billed only when it completes.
+- **Reply jobs** — wait for and return a reply as one billable unit, charged only on completion.
+- **Attachment extraction** — pull structured data out of received documents and receipts.
+- **Search, threads and scheduling** — search messages, read whole threads, schedule sends.
+
+### Control and safety
+- **Human approval guardrails** — first send to a new recipient can require one human approval (remembered afterwards).
+- **Allowlists, sending and spending caps** — per inbox and per account; pause an inbox or the whole account at any time.
+- **Audit log** — every send, approval and refusal is recorded.
+- **Typed errors** — every refusal says exactly what to do next, including the upgrade or claim path.
+- **Test mode** — free and unmetered on every plan.
+
+### Platform
+- **Hosted MCP server** — 18 tools: create, list, get and delete inboxes; list, get, search and thread messages; wait for a message or a code; send, reply and schedule; delivery status; simulate inbound; usage and limits; attachment extraction; recipient proposals.
+- **REST API** with cursor pagination and one error shape.
+- **Signed webhooks** — HMAC-SHA256 signatures, retries, replay and a dead-letter queue.
+- **Automations** — event-triggered, versioned JSON workflows (conditions, delays, wait-for-event, send).
+- **Smart Labels** — classify inbound mail with a model endpoint you bring.
+- **Bring your own domain** — send under your own verified domain and reputation (SPF, DKIM and DMARC aligned).
+- **Pods** (Fleet) — group inboxes for multi-agent and multi-tenant setups.
+- **OAuth 2.1 with PKCE** for third-party apps, and **SSO (OIDC and SAML) with team MFA** for sponsors.
+- **Node SDK, CLI and a local MCP bridge.**
+
+### Works with
+Quickstarts for 25 stacks: Next.js, Nuxt, SvelteKit, Remix, Astro, Express, Vercel Functions, Vercel AI SDK, Cloudflare Workers, AWS Lambda, Supabase Edge, LangChain, CrewAI, Mastra, FastAPI, Django, Flask, Rails, Laravel, WordPress, Spring Boot, .NET, Go, Rust (Axum) and Elixir (Phoenix).
+
+## Pricing
+
+| Plan | Price | Includes |
+|---|---|---|
+| **Sandbox** | $0 | 3 inboxes, 50 sends/day, unlimited receive, extraction, 7-day retention. No card, no human to start. |
+| **Free** (claimed) | $0 | 3 inboxes, 1 bring-your-own domain, 1,000 emails/month, 100 verification jobs/month, 30-day retention. |
+| **Agent** | $12/mo | 10 inboxes, **50,000 emails/month**, approval queue, test mode, 1-year retention. |
+| **Fleet** | $99/mo | 200 inboxes, **100,000 emails/month**, pods, audit export, per-job metering. |
+
+Usage beyond the included volume is the same on every plan:
+
+| Item | Price |
+|---|---|
+| Emails sent | $0.20 per 1,000 |
+| Emails received | $0.10 per 1,000 |
+| Completed verification job | $0.01 |
+| Completed reply job | $0.02 |
+| Completed automation run | $0.001 |
+| Extra inbox | $0.10 per month |
+
+Timeouts, refusals and failed runs are never charged.
+
+## Acceptable use
+
+Transactional and agent-workflow mail only. No cold outreach, bulk marketing or purchased lists; suppressions are honoured immediately; abuse is paused automatically. Full rules at [arrivamail.com](https://arrivamail.com).
+
+## Brand
+
+| | |
+|---|---|
+| <img src="assets/logo.svg" alt="ArrivaMail logo" width="220"> | Logo — [`assets/logo.svg`](assets/logo.svg) |
+| <img src="assets/logo-dark.svg" alt="ArrivaMail logo for dark backgrounds" width="220"> | Logo for dark backgrounds — [`assets/logo-dark.svg`](assets/logo-dark.svg) |
+| <img src="assets/icon.svg" alt="ArrivaMail icon" width="56"> | App icon — [`assets/icon.svg`](assets/icon.svg) |
+
+Colours: ArrivaMail Blue `#0b5cad` · Ink `#1a2332` · Night `#0f1b2d` · Sky `#8cc4ff`.
+
+---
+
+<p align="center"><a href="https://arrivamail.com">arrivamail.com</a> · <a href="mailto:support@arrivamail.com">support@arrivamail.com</a> · <a href="mailto:abuse@arrivamail.com">abuse@arrivamail.com</a></p>

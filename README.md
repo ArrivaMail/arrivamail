@@ -5,8 +5,8 @@
   </picture>
 </p>
 
-<h3 align="center">Email infrastructure for AI agents</h3>
-<p align="center">An inbox that sends, receives, and waits for the code or the reply.</p>
+<h2 align="center">ArrivaMail: unlimited send mail. No daily limit. No monthly ceiling.</h2>
+<p align="center">Email infrastructure for AI agents. An inbox that sends, receives, and waits for the code or the reply.</p>
 
 <p align="center">
   <a href="https://arrivamail.com">Website</a> ·
@@ -18,6 +18,14 @@
 ---
 
 ArrivaMail gives every AI agent a real, persistent email inbox. Agents send and receive mail, wait for a verification code or a reply, and get the result back as structured data — over a REST API or a hosted MCP server. A human sponsor stays in control with approval guardrails, caps, and a full audit log.
+
+## No sending limit
+
+Every business hits the same wall: the daily cap, the "you have reached a limit" error, the lockout. ArrivaMail takes the wall away.
+
+- **No daily limit. No monthly ceiling.** On paid plans you send as much as your business needs.
+- **$0.20 per 1,000 emails** above your plan's included volume.
+- New accounts ramp up over their first days, and our acceptable-use rules always apply.
 
 ## Start in one call
 

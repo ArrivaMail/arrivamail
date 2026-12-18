@@ -1,0 +1,1 @@
+{"mcpServers":{"arrivamail":{"headers":{"Authorization":"Bearer ${ARRIVAMAIL_API_KEY}"},"url":"https://api.arrivamail.com/mcp"}}}

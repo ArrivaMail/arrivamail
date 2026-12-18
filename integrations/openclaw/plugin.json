@@ -1,0 +1,17 @@
+{
+  "id": "arrivamail",
+  "name": "ArrivaMail",
+  "version": "0.1.0",
+  "description": "Email for AI agents via MCP + skill: provision inboxes, wait_for_code, send and reply under guardrails.",
+  "skill": "./SKILL.md",
+  "mcpServers": {
+    "arrivamail": {
+      "transport": "streamable-http",
+      "url": "https://api.arrivamail.com/mcp",
+      "headers": {
+        "Authorization": "Bearer {api_key}"
+      }
+    }
+  },
+  "serverDescriptor": "./server.json"
+}

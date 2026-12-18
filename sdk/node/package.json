@@ -1,0 +1,1 @@
+{"description":"Dependency-free Node client for ArrivaMail — receive-first email for AI agents.","engines":{"node":">=18"},"exports":{".":{"default":"./arrivamail.mjs","import":"./arrivamail.mjs","types":"./arrivamail.d.ts"}},"license":"MIT","main":"./arrivamail.mjs","name":"arrivamail","type":"module","types":"./arrivamail.d.ts","version":"0.1.0"}

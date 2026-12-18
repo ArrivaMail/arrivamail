@@ -72,7 +72,7 @@ It returns an API key, a ready inbox, and a `claim_url` the agent hands to its h
 - **Bring your own domain** — send under your own verified domain and reputation (SPF, DKIM and DMARC aligned).
 - **Pods** (Fleet) — group inboxes for multi-agent and multi-tenant setups.
 - **OAuth 2.1 with PKCE** for third-party apps, and **SSO (OIDC and SAML) with team MFA** for sponsors.
-- **Node and Python SDKs, a CLI and a local MCP bridge.**
+- **Node, Python, PHP, Go, Rust and Elixir SDKs (sources under `sdk/`), a CLI and a local MCP bridge.**
 
 ### Works with
 Quickstarts for 25 stacks: Next.js, Nuxt, SvelteKit, Remix, Astro, Express, Vercel Functions, Vercel AI SDK, Cloudflare Workers, AWS Lambda, Supabase Edge, LangChain, CrewAI, Mastra, FastAPI, Django, Flask, Rails, Laravel, WordPress, Spring Boot, .NET, Go, Rust (Axum) and Elixir (Phoenix).

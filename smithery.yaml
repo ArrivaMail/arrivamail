@@ -1,0 +1,21 @@
+# smithery.yaml — ArrivaMail remote MCP server.
+# Shape: Smithery's documented manifest for remote (URL) servers —
+# startCommand.type "url" pointing at the public streamable-HTTP endpoint;
+# configSchema describes the one user-supplied value (their API key), which
+# Smithery renders as a labelled field in its connect UI.
+# NOTE (2026-12-16): Smithery's hosting/connection layer shut down on
+# 2026-10-31; smithery.ai continues as a non-proxied directory (now under
+# Arcade) and legacy /server/ URLs 404. This file is kept correct for the
+# directory listing; the canonical publish path is the official MCP
+# Registry (see channels/smithery.md).
+startCommand:
+  type: url
+  url: https://api.arrivamail.com/mcp
+  configSchema:
+    type: object
+    properties:
+      apiKey:
+        type: string
+        description: "Your ArrivaMail API key (ak_live_… or ak_test_…). No key yet? POST https://api.arrivamail.com/v1/sandbox/provision?source=smithery mints a fenced sandbox account + key in one unauthenticated call."
+    required:
+      - apiKey

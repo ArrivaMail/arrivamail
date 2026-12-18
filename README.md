@@ -39,6 +39,12 @@ It returns an API key, a ready inbox, and a `claim_url` the agent hands to its h
 
 **MCP:** point any MCP client at `https://api.arrivamail.com/mcp`.
 
+## Install the skills
+
+    npx skills add ArrivaMail/arrivamail                                # both skills
+    npx skills add ArrivaMail/arrivamail --skill arrivamail             # cold start only
+    npx skills add ArrivaMail/arrivamail --skill arrivamail-inbox-jobs  # the job patterns
+
 ## Products and offerings
 
 ### Core email for agents
@@ -66,7 +72,7 @@ It returns an API key, a ready inbox, and a `claim_url` the agent hands to its h
 - **Bring your own domain** — send under your own verified domain and reputation (SPF, DKIM and DMARC aligned).
 - **Pods** (Fleet) — group inboxes for multi-agent and multi-tenant setups.
 - **OAuth 2.1 with PKCE** for third-party apps, and **SSO (OIDC and SAML) with team MFA** for sponsors.
-- **Node SDK, CLI and a local MCP bridge.**
+- **Node and Python SDKs, a CLI and a local MCP bridge.**
 
 ### Works with
 Quickstarts for 25 stacks: Next.js, Nuxt, SvelteKit, Remix, Astro, Express, Vercel Functions, Vercel AI SDK, Cloudflare Workers, AWS Lambda, Supabase Edge, LangChain, CrewAI, Mastra, FastAPI, Django, Flask, Rails, Laravel, WordPress, Spring Boot, .NET, Go, Rust (Axum) and Elixir (Phoenix).
@@ -75,8 +81,8 @@ Quickstarts for 25 stacks: Next.js, Nuxt, SvelteKit, Remix, Astro, Express, Verc
 
 | Plan | Price | Includes |
 |---|---|---|
-| **Sandbox** | $0 | 3 inboxes, 50 sends/day, unlimited receive, extraction, 7-day retention. No card, no human to start. |
-| **Free** (claimed) | $0 | 3 inboxes, 1 bring-your-own domain, 1,000 emails/month, 100 verification jobs/month, 30-day retention. |
+| **Sandbox** | $0 | 3 inboxes, 50 sends/day, receive 50,000/month fair-use (past it, inbound is held — never refused or dropped — and released in full on claim), extraction, 7-day retention. No card, no human to start. |
+| **Free** (claimed) | $0 | 3 inboxes, 1 bring-your-own domain, 1,000 emails/month, receive 10,000/month fair-use (held, never dropped, past it), 100 verification jobs/month, 30-day retention. |
 | **Agent** | $12/mo | 10 inboxes, **50,000 emails/month**, approval queue, test mode, 1-year retention. |
 | **Fleet** | $99/mo | 200 inboxes, **100,000 emails/month**, pods, audit export, per-job metering. |
 

@@ -79,6 +79,8 @@ Quickstarts for 25 stacks: Next.js, Nuxt, SvelteKit, Remix, Astro, Express, Verc
 
 ## Pricing
 
+**[See plans and upgrade →](https://arrivamail.com/pricing.html)** Starting is free: no card and no human needed.
+
 | Plan | Price | Includes |
 |---|---|---|
 | **Sandbox** | $0 | 3 inboxes, 50 sends/day, receive 50,000/month fair-use (past it, inbound is held — never refused or dropped — and released in full on claim), extraction, 7-day retention. No card, no human to start. |

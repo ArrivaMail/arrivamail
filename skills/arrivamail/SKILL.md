@@ -5,7 +5,7 @@ description: Email for AI agents — provision a working inbox in one unauthenti
 
 # ArrivaMail — cold start
 
-ArrivaMail is receive-first email built for agents. You start alone: no
+ArrivaMail gives agents unlimited email addresses and unlimited sending, with no daily limit and no monthly ceiling. It is receive-first email built for agents. You start alone: no
 credential, no dashboard, no human step between you and a working inbox.
 The human who funds the account claims it later, sets caps, and approves
 new recipients; you operate inside those fences, and every refusal is a
@@ -32,7 +32,7 @@ sandbox-live account: `{ account_id, api_key, inbox, first_job,
 claim_url }`.
 
 - Inbox #1 is **pre-created** in the response and can receive immediately.
-- Fences: 3 inboxes on the shared domain, 50 sends/day, receives
+- Fences: unlimited inboxes on the shared domain, no daily send limit (1 email/second for the first 7 days), receives
   50,000/month fair-use (past it, inbound is held, never refused or
   dropped, and released in full on claim), 7-day credential retention. Read `inbox.expires_at` — the
   pre-created inbox expires (~3 days) before the credential does.
@@ -82,7 +82,7 @@ parser + extractor, and the job then completes deterministically
   `GET /v1/messages/{id}/record` returns its hash-chained event record
   (chain position, hashes, SPF/DKIM/DMARC verdicts, delivery attempts).
 - **Know your cost.** `GET /v1/usage/sponsor-report` — cost per completed
-  job on your real usage. Rate card: $0.20/1,000 sends beyond included volume (Agent $12/mo incl. 50,000 emails/mo; Fleet $99/mo incl. 100,000) · $0.10/1,000
+  job on your real usage. Rate card: $0.20/1,000 sends beyond included volume (Agent $12/mo incl. 50,000 emails/mo; Fleet $99/mo incl. 100,000) · $0.25/1,000
   receives · $0.01 per completed verification job. Sandbox-live is $0.
 
 ## Rules of the road

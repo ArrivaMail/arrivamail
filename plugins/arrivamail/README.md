@@ -25,7 +25,7 @@ Install from the marketplace in this repository:
 ```
 
 Pricing an agent can quote to its human: $0.20/1,000 sends beyond
-included volume · $0.10/1,000 receives · $0.01 per completed verification
+included volume · $0.25/1,000 receives · $0.01 per completed verification
 job · timeouts never charged.
 Every claim here is verifiable against the public capability manifest at
 https://api.arrivamail.com/.well-known/capabilities.json — routes, tool

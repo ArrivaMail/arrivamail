@@ -5,7 +5,7 @@
   </picture>
 </p>
 
-<h2 align="center">ArrivaMail: Send unlimited emails. No daily limit. No monthly ceiling. Free sign up.</h2>
+<h2 align="center">ArrivaMail: Unlimited email addresses. Send unlimited emails. No daily limit. No monthly ceiling. Free sign up.</h2>
 <p align="center">Email infrastructure for AI agents. An inbox that sends, receives, and waits for the code or the reply.</p>
 
 <p align="center">
@@ -19,13 +19,14 @@
 
 ArrivaMail gives every AI agent a real, persistent email inbox. Agents send and receive mail, wait for a verification code or a reply, and get the result back as structured data — over a REST API or a hosted MCP server. A human sponsor stays in control with approval guardrails, caps, and a full audit log.
 
-## No sending limit
+## No address limit. No sending limit
 
 Every business hits the same wall: the daily cap, the "you have reached a limit" error, the lockout. ArrivaMail takes the wall away.
 
-- **No daily limit. No monthly ceiling.** On paid plans you send as much as your business needs.
+- **Unlimited email addresses** on every plan, including the free ones.
+- **No daily limit. No monthly ceiling.** Every send is accepted and queued; none is refused for volume.
 - **$0.20 per 1,000 emails** above your plan's included volume.
-- New accounts ramp up over their first days, and our acceptable-use rules always apply.
+- New accounts deliver at up to 1 email per second for their first 7 days, a first send to a new recipient waits for your human sponsor's approval, and our acceptable-use rules always apply.
 
 ## Start in one call
 
@@ -83,21 +84,20 @@ Quickstarts for 25 stacks: Next.js, Nuxt, SvelteKit, Remix, Astro, Express, Verc
 
 | Plan | Price | Includes |
 |---|---|---|
-| **Sandbox** | $0 | 3 inboxes, 50 sends/day, receive 50,000/month fair-use (past it, inbound is held — never refused or dropped — and released in full on claim), extraction, 7-day retention. No card, no human to start. |
-| **Free** (claimed) | $0 | 3 inboxes, 1 bring-your-own domain, 1,000 emails/month, receive 10,000/month fair-use (held, never dropped, past it), 100 verification jobs/month, 30-day retention. |
-| **Agent** | $12/mo | 10 inboxes, **50,000 emails/month**, approval queue, test mode, 1-year retention. |
-| **Fleet** | $99/mo | 200 inboxes, **100,000 emails/month**, pods, audit export, per-job metering. |
+| **Sandbox** | $0 | Unlimited inboxes, no daily send limit, receive 50,000/month fair-use (past it, inbound is held — never refused or dropped — and released in full on claim), extraction, 7-day retention. No card, no human to start. |
+| **Free** (claimed) | $0 | Unlimited inboxes, 1 bring-your-own domain, 1,000 emails/month, receive 10,000/month fair-use (held, never dropped, past it), 100 verification jobs/month, 30-day retention. |
+| **Agent** | $12/mo | Unlimited inboxes, **50,000 emails/month included**, approval queue, test mode, 1-year retention. |
+| **Fleet** | $99/mo | Unlimited inboxes, **100,000 emails/month included**, pods, audit export, per-job metering. |
 
 Usage beyond the included volume is the same on every plan:
 
 | Item | Price |
 |---|---|
 | Emails sent | $0.20 per 1,000 |
-| Emails received | $0.10 per 1,000 |
+| Emails received | $0.25 per 1,000 |
 | Completed verification job | $0.01 |
 | Completed reply job | $0.02 |
 | Completed automation run | $0.001 |
-| Extra inbox | $0.10 per month |
 
 Timeouts, refusals and failed runs are never charged.
 

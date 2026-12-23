@@ -1,1 +1,65 @@
-{"description":"Dependency-free Node client for ArrivaMail — receive-first email for AI agents.","engines":{"node":">=18"},"exports":{".":{"default":"./arrivamail.mjs","import":"./arrivamail.mjs","types":"./arrivamail.d.ts"}},"license":"MIT","main":"./arrivamail.mjs","name":"arrivamail","type":"module","types":"./arrivamail.d.ts","version":"0.1.0"}
+{
+  "description": "Dependency-free Node client for ArrivaMail — receive-first email for AI agents.",
+  "engines": {
+    "node": ">=18"
+  },
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./arrivamail.d.ts",
+        "default": "./arrivamail.mjs"
+      },
+      "require": {
+        "types": "./arrivamail.d.cts",
+        "default": "./arrivamail.cjs"
+      }
+    },
+    "./tools": {
+      "import": {
+        "types": "./tools.d.ts",
+        "default": "./tools.mjs"
+      },
+      "require": {
+        "types": "./tools.d.cts",
+        "default": "./tools.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "homepage": "https://arrivamail.com",
+  "license": "MIT",
+  "main": "./arrivamail.cjs",
+  "name": "arrivamail",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ArrivaMail/arrivamail.git",
+    "directory": "sdk/node"
+  },
+  "type": "module",
+  "types": "./arrivamail.d.ts",
+  "version": "0.2.0",
+  "files": [
+    "arrivamail.*",
+    "tools.*",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "bugs": {
+    "email": "support@arrivamail.com"
+  },
+  "author": "ArrivaMail <support@arrivamail.com>",
+  "keywords": [
+    "email",
+    "ai-agents",
+    "otp",
+    "verification",
+    "inbox",
+    "mcp",
+    "email-api"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "module": "./arrivamail.mjs"
+}

@@ -26,6 +26,7 @@ import (
 	"os"
 	"strconv"
 	"strings"
+	"sync"
 	"time"
 )
 
@@ -75,6 +76,13 @@ type Client struct {
 	apiKey     string
 	baseURL    string
 	httpClient *http.Client
+
+	// marks holds, per inbox created by this client, the instant after which
+	// mail is new. It starts at creation and moves to each message a wait
+	// returns, so a code that lands before the wait begins is never missed
+	// and a code already returned is never returned twice.
+	mu    sync.Mutex
+	marks map[string]string
 }
 
 // NewClient creates a Client. Empty apiKey / baseURL fall back to the
@@ -101,12 +109,56 @@ func NewClient(apiKey, baseURL string, opts ...Option) (*Client, error) {
 	c := &Client{
 		apiKey:     apiKey,
 		baseURL:    strings.TrimRight(baseURL, "/"),
-		httpClient: &http.Client{Timeout: 135 * time.Second},
+		httpClient: &http.Client{Timeout: 135 * time.Second, CheckRedirect: noRedirect},
+	}
+	if !secureBase(c.baseURL) {
+		return nil, &Error{
+			Code:       "insecure_base_url",
+			Message:    "ArrivaMail: baseURL must use https (plain http is accepted only for localhost), so an API key is never sent unencrypted.",
+			NextAction: "Use https://api.arrivamail.com.",
+		}
 	}
 	for _, opt := range opts {
 		opt(c)
 	}
 	return c, nil
+}
+
+// Version is the client version, sent in the User-Agent header.
+const Version = "0.2.0"
+
+// noRedirect: the API never redirects, so a 3xx is returned as an error
+// instead of carrying the key anywhere else.
+func noRedirect(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }
+
+func secureBase(raw string) bool {
+	u, err := url.Parse(raw)
+	if err != nil || u.Hostname() == "" {
+		return false
+	}
+	if u.Scheme == "https" {
+		return true
+	}
+	h := u.Hostname()
+	return u.Scheme == "http" && (h == "localhost" || h == "127.0.0.1" || h == "::1")
+}
+
+func (c *Client) mark(inboxID, at string) {
+	if inboxID == "" || at == "" {
+		return
+	}
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	if c.marks == nil || len(c.marks) >= 10000 {
+		c.marks = map[string]string{}
+	}
+	c.marks[inboxID] = at
+}
+
+func (c *Client) markOf(inboxID string) string {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	return c.marks[inboxID]
 }
 
 // BaseURL returns the client's base URL (no trailing slash).
@@ -151,6 +203,7 @@ func (c *Client) do(ctx context.Context, method, path string, body any, opts cal
 		return nil, &Error{Code: "validation_failed", Message: fmt.Sprintf("arrivamail: building request: %v", err), NextAction: "Check the method, path and base URL."}
 	}
 	req.Header.Set("Authorization", "Bearer "+c.apiKey)
+	req.Header.Set("User-Agent", "arrivamail-go/"+Version)
 	if body != nil {
 		req.Header.Set("Content-Type", "application/json")
 	}
@@ -291,6 +344,7 @@ func (c *Client) CreateInbox(ctx context.Context, reqBody *CreateInboxRequest, o
 	if err := decode(raw, out); err != nil {
 		return nil, err
 	}
+	c.mark(out.ID, out.CreatedAt)
 	return out, nil
 }
 
@@ -439,6 +493,9 @@ func (c *Client) WaitFor(ctx context.Context, inboxID string, o *WaitForOptions)
 		}
 		fromContains, subjectContains, cursor = o.FromContains, o.SubjectContains, o.Since
 	}
+	if cursor == "" {
+		cursor = c.markOf(inboxID)
+	}
 	deadline := time.Now().Add(time.Duration(timeoutS) * time.Second)
 	var last *WaitResult
 	for {
@@ -464,6 +521,9 @@ func (c *Client) WaitFor(ctx context.Context, inboxID string, o *WaitForOptions)
 			return nil, err
 		}
 		if result.Status == "matched" {
+			if result.Message != nil && c.markOf(inboxID) != "" {
+				c.mark(inboxID, result.Message.ReceivedAt)
+			}
 			return result, nil
 		}
 		last = result

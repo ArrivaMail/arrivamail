@@ -19,6 +19,14 @@ import { createInterface } from "node:readline";
 
 const baseUrl = (process.env.ARRIVAMAIL_BASE_URL ?? "https://api.arrivamail.com").replace(/\/$/, "");
 const apiKey = process.env.ARRIVAMAIL_API_KEY;
+{
+  const u = new URL(baseUrl);
+  const local = ["localhost", "127.0.0.1", "[::1]"].includes(u.hostname);
+  if (u.protocol !== "https:" && !(u.protocol === "http:" && local)) {
+    process.stderr.write("arrivamail-mcp-local: ARRIVAMAIL_BASE_URL must use https (plain http only for localhost).\n");
+    process.exit(1);
+  }
+}
 
 const send = (obj) => process.stdout.write(JSON.stringify(obj) + "\n");
 const rpcError = (id, code, message) => ({ jsonrpc: "2.0", id: id ?? null, error: { code, message } });
@@ -28,6 +36,7 @@ async function forward(message) {
   if (apiKey) headers.authorization = `Bearer ${apiKey}`;
   const res = await fetch(`${baseUrl}/mcp`, {
     method: "POST",
+    redirect: "manual", // the endpoint never redirects; never carry the key elsewhere
     headers,
     body: JSON.stringify(message),
   });

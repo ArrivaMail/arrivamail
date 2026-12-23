@@ -18,8 +18,8 @@
 //! exits 0. With a test/bootstrap key it runs createInbox →
 //! simulate("code") → waitForCode and expects the deterministic `042069`.
 
+use arrivamail::{ArrivaMail, WaitFor, WaitOptions};
 use serde_json::json;
-use arrivamail::{WaitFor, WaitOptions, ArrivaMail};
 
 #[tokio::main]
 async fn main() {
@@ -35,7 +35,10 @@ async fn main() {
     // key can mint one (e.g. it is the bootstrap secret), mint and use it.
     let wm = match boot.create_api_key(json!({ "mode": "test" }), None).await {
         Ok(minted) => {
-            let key = minted["api_key"].as_str().expect("minted api_key").to_string();
+            let key = minted["api_key"]
+                .as_str()
+                .expect("minted api_key")
+                .to_string();
             println!("minted test key: {}…", &key[..12]);
             ArrivaMail::new(
                 arrivamail::ArrivaMailConfig::new()

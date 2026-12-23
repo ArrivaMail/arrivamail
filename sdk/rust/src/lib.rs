@@ -271,6 +271,11 @@ pub struct ArrivaMail {
     api_key: String,
     base_url: String,
     http: reqwest::Client,
+    /// Per inbox created by this client: the instant after which mail is
+    /// new. Starts at creation and moves to each message a wait returns, so
+    /// a code that lands before the wait begins is never missed and a code
+    /// already returned is never returned twice.
+    marks: std::sync::Arc<std::sync::Mutex<std::collections::HashMap<String, String>>>,
 }
 
 impl ArrivaMail {
@@ -289,10 +294,29 @@ impl ArrivaMail {
             .or_else(|| std::env::var("ARRIVAMAIL_BASE_URL").ok())
             .filter(|u| !u.is_empty())
             .unwrap_or_else(|| DEFAULT_BASE_URL.to_string());
+        let secure = reqwest::Url::parse(&base_url)
+            .map(|u| {
+                let local = matches!(u.host_str(), Some("localhost" | "127.0.0.1" | "[::1]"));
+                u.scheme() == "https" || (u.scheme() == "http" && local)
+            })
+            .unwrap_or(false);
+        if !secure {
+            let mut e = ArrivaMailError::new(
+                0,
+                "insecure_base_url",
+                "ArrivaMail: base_url must use https (plain http is accepted only for localhost), so an API key is never sent unencrypted.",
+            );
+            e.next_action = Some("Use https://api.arrivamail.com.".to_string());
+            return Err(e);
+        }
         // A single hold can last 120 s, so the per-request timeout must
         // comfortably exceed that.
         let http = reqwest::Client::builder()
             .timeout(Duration::from_secs(140))
+            // The API never redirects; a 3xx is an error, so the key can
+            // never follow one to another host.
+            .redirect(reqwest::redirect::Policy::none())
+            .user_agent(concat!("arrivamail-rust/", env!("CARGO_PKG_VERSION")))
             .build()
             .map_err(|e| {
                 ArrivaMailError::network(format!("ArrivaMail: failed to build HTTP client: {e}"))
@@ -301,6 +325,7 @@ impl ArrivaMail {
             api_key,
             base_url: base_url.trim_end_matches('/').to_string(),
             http,
+            marks: Default::default(),
         })
     }
 
@@ -415,7 +440,24 @@ impl ArrivaMail {
     /// `POST /v1/inboxes` → `{ id, address, inbox_token, expires_at, … }`.
     /// The address is live immediately.
     pub async fn create_inbox(&self, body: Value, idempotency_key: Option<&str>) -> Result<Value> {
-        self.post("/v1/inboxes", body, idempotency_key).await
+        let inbox = self.post("/v1/inboxes", body, idempotency_key).await?;
+        self.mark(&inbox["id"], &inbox["created_at"]);
+        Ok(inbox)
+    }
+
+    fn mark(&self, inbox_id: &Value, at: &Value) {
+        if let (Some(id), Some(at)) = (inbox_id.as_str(), at.as_str()) {
+            let mut m = self.marks.lock().unwrap_or_else(|p| p.into_inner());
+            if m.len() >= 10_000 {
+                m.clear();
+            }
+            m.insert(id.to_string(), at.to_string());
+        }
+    }
+
+    fn mark_of(&self, inbox_id: &str) -> Option<String> {
+        let m = self.marks.lock().unwrap_or_else(|p| p.into_inner());
+        m.get(inbox_id).cloned()
     }
 
     /// `GET /v1/inboxes` → `{ data: [inbox…], next_cursor }`
@@ -485,7 +527,11 @@ impl ArrivaMail {
     /// `to`, `subject`, `text`/`html`.
     pub async fn send(&self, body: SendRequest, idempotency_key: Option<&str>) -> Result<Value> {
         let body = serde_json::to_value(body).map_err(|e| {
-            ArrivaMailError::new(0, "validation_failed", format!("ArrivaMail: send body: {e}"))
+            ArrivaMailError::new(
+                0,
+                "validation_failed",
+                format!("ArrivaMail: send body: {e}"),
+            )
         })?;
         self.post("/v1/messages/send", body, idempotency_key).await
     }
@@ -503,7 +549,11 @@ impl ArrivaMail {
         idempotency_key: Option<&str>,
     ) -> Result<Value> {
         let body = serde_json::to_value(body).map_err(|e| {
-            ArrivaMailError::new(0, "validation_failed", format!("ArrivaMail: reply body: {e}"))
+            ArrivaMailError::new(
+                0,
+                "validation_failed",
+                format!("ArrivaMail: reply body: {e}"),
+            )
         })?;
         self.post(
             &format!("/v1/messages/{}/reply", enc(message_id)),
@@ -533,7 +583,7 @@ impl ArrivaMail {
         }
         let total = opts.timeout_secs.max(1);
         let deadline = tokio::time::Instant::now() + Duration::from_secs(total);
-        let mut cursor: Option<String> = opts.since.clone();
+        let mut cursor: Option<String> = opts.since.clone().or_else(|| self.mark_of(inbox_id));
         #[allow(unused_assignments)]
         let mut last: Option<Value> = None;
         loop {
@@ -565,6 +615,9 @@ impl ArrivaMail {
                 ))
                 .await?;
             if result.get("status").and_then(Value::as_str) == Some("matched") {
+                if self.mark_of(inbox_id).is_some() {
+                    self.mark(&json!(inbox_id), &result["message"]["received_at"]);
+                }
                 return Ok(result);
             }
             if let Some(c) = result.get("cursor").and_then(Value::as_str) {
@@ -720,7 +773,11 @@ impl ArrivaMail {
     /// re-run as a fresh job on the same inbox with the same matchers
     /// (timeouts are never charged); completed/refused are terminal and
     /// returned as-is.
-    pub async fn resume_verification_job(&self, job_id: &str, timeout_s: Option<u64>) -> Result<Value> {
+    pub async fn resume_verification_job(
+        &self,
+        job_id: &str,
+        timeout_s: Option<u64>,
+    ) -> Result<Value> {
         let job = self.get_job(job_id).await?;
         match job.get("status").and_then(|s| s.as_str()) {
             Some("waiting") => self.check_verification_job(job_id, json!({})).await,
@@ -749,27 +806,44 @@ impl ArrivaMail {
     }
 
     /// `POST /v1/claim/{token}/start` — sponsor email → emailed 6-digit code.
-    pub async fn claim_start(&self, token: &str, email: &str, account_name: Option<&str>) -> Result<Value> {
+    pub async fn claim_start(
+        &self,
+        token: &str,
+        email: &str,
+        account_name: Option<&str>,
+    ) -> Result<Value> {
         let mut body = json!({ "email": email });
         if let Some(n) = account_name {
             body["account_name"] = json!(n);
         }
-        self.post(&format!("/v1/claim/{}/start", enc(token)), body, None).await
+        self.post(&format!("/v1/claim/{}/start", enc(token)), body, None)
+            .await
     }
 
     /// `POST /v1/claim/{token}/confirm` — code → claimed + sponsor session.
     pub async fn claim_confirm(&self, token: &str, code: &str) -> Result<Value> {
-        self.post(&format!("/v1/claim/{}/confirm", enc(token)), json!({ "code": code }), None).await
+        self.post(
+            &format!("/v1/claim/{}/confirm", enc(token)),
+            json!({ "code": code }),
+            None,
+        )
+        .await
     }
 
     /// `POST /v1/claim/signin` — magic-link re-entry (enumeration-safe).
     pub async fn claim_signin(&self, email: &str) -> Result<Value> {
-        self.post("/v1/claim/signin", json!({ "email": email }), None).await
+        self.post("/v1/claim/signin", json!({ "email": email }), None)
+            .await
     }
 
     /// `POST /v1/claim/signin/confirm` — code → sponsor session.
     pub async fn claim_signin_confirm(&self, email: &str, code: &str) -> Result<Value> {
-        self.post("/v1/claim/signin/confirm", json!({ "email": email, "code": code }), None).await
+        self.post(
+            "/v1/claim/signin/confirm",
+            json!({ "email": email, "code": code }),
+            None,
+        )
+        .await
     }
 
     /// `GET /v1/claim/session` — call on a client whose key IS the
@@ -785,16 +859,26 @@ impl ArrivaMail {
 
     /// `POST /v1/claim/domains` (session-keyed client, see claim_session).
     pub async fn claim_add_domain(&self, domain: &str) -> Result<Value> {
-        self.post("/v1/claim/domains", json!({ "domain": domain }), None).await
+        self.post("/v1/claim/domains", json!({ "domain": domain }), None)
+            .await
     }
 
     /// `POST /v1/claim/domains/{id}/verify` (session-keyed client).
     pub async fn claim_verify_domain(&self, domain_id: &str) -> Result<Value> {
-        self.post(&format!("/v1/claim/domains/{}/verify", enc(domain_id)), json!({}), None).await
+        self.post(
+            &format!("/v1/claim/domains/{}/verify", enc(domain_id)),
+            json!({}),
+            None,
+        )
+        .await
     }
 
     /// `POST /v1/webhooks` — the signing secret is returned exactly once.
-    pub async fn create_webhook(&self, body: Value, idempotency_key: Option<&str>) -> Result<Value> {
+    pub async fn create_webhook(
+        &self,
+        body: Value,
+        idempotency_key: Option<&str>,
+    ) -> Result<Value> {
         self.post("/v1/webhooks", body, idempotency_key).await
     }
 
@@ -805,22 +889,30 @@ impl ArrivaMail {
 
     /// `DELETE /v1/webhooks/{id}`
     pub async fn delete_webhook(&self, id: &str) -> Result<Value> {
-        self.request("DELETE", &format!("/v1/webhooks/{}", enc(id)), None).await
+        self.request("DELETE", &format!("/v1/webhooks/{}", enc(id)), None)
+            .await
     }
 
     /// `POST /v1/webhooks/{id}/rotate-secret` (new secret returned once).
     pub async fn rotate_webhook_secret(&self, id: &str) -> Result<Value> {
-        self.post(&format!("/v1/webhooks/{}/rotate-secret", enc(id)), json!({}), None).await
+        self.post(
+            &format!("/v1/webhooks/{}/rotate-secret", enc(id)),
+            json!({}),
+            None,
+        )
+        .await
     }
 
     /// `POST /v1/webhooks/{id}/enable`
     pub async fn enable_webhook(&self, id: &str) -> Result<Value> {
-        self.post(&format!("/v1/webhooks/{}/enable", enc(id)), json!({}), None).await
+        self.post(&format!("/v1/webhooks/{}/enable", enc(id)), json!({}), None)
+            .await
     }
 
     /// `POST /v1/webhooks/{id}/replay`
     pub async fn replay_webhook(&self, id: &str, body: Value) -> Result<Value> {
-        self.post(&format!("/v1/webhooks/{}/replay", enc(id)), body, None).await
+        self.post(&format!("/v1/webhooks/{}/replay", enc(id)), body, None)
+            .await
     }
 
     /// `POST /v1/webhooks/process` — drain pending deliveries now.
@@ -835,7 +927,12 @@ impl ArrivaMail {
 
     /// `POST /v1/webhooks/dead-letter/{id}/replay` — replay ONE delivery.
     pub async fn replay_dead_letter(&self, delivery_id: &str) -> Result<Value> {
-        self.post(&format!("/v1/webhooks/dead-letter/{}/replay", enc(delivery_id)), json!({}), None).await
+        self.post(
+            &format!("/v1/webhooks/dead-letter/{}/replay", enc(delivery_id)),
+            json!({}),
+            None,
+        )
+        .await
     }
 
     /// `POST /v1/migrations` — migration from an EXPORT payload (dry-run
@@ -845,7 +942,13 @@ impl ArrivaMail {
     }
 
     /// `GET /v1/compare/cost` — pre-signup cost simulator (public).
-    pub async fn compare_cost(&self, inboxes: u64, sends_per_month: u64, receives_per_month: u64, verification_jobs_per_month: u64) -> Result<Value> {
+    pub async fn compare_cost(
+        &self,
+        inboxes: u64,
+        sends_per_month: u64,
+        receives_per_month: u64,
+        verification_jobs_per_month: u64,
+    ) -> Result<Value> {
         self.get(&format!(
             "/v1/compare/cost?inboxes={inboxes}&sends_per_month={sends_per_month}&receives_per_month={receives_per_month}&verification_jobs_per_month={verification_jobs_per_month}"
         )).await

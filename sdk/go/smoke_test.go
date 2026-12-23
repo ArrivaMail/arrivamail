@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	arrivamail "github.com/arrivamail/arrivamail-go"
+	arrivamail "github.com/arrivamail/arrivamail/sdk/go"
 )
 
 // TestSmokeGoldenPath runs the golden path against a locally booted app

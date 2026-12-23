@@ -1,117 +1,58 @@
-# ArrivaMail Go SDK
+<img src="https://arrivamail.com/logo-512.png" alt="ArrivaMail" width="96">
 
-Thin, idiomatic, **standard-library-only** Go client for
-[ArrivaMail](../../README.md) — receive-first email for AI agents.
-Module: `github.com/arrivamail/arrivamail-go`, package `arrivamail`.
-Requires Go 1.23+.
+# ArrivaMail for Go
 
-Every method mirrors one REST route and takes a `context.Context`.
-API failures are returned as `*arrivamail.Error` (alias `ArrivaMailError`)
-carrying `Status`, `Code`, `Message`, `NextAction`, `RequestID` and
-`Details`, parsed from the server's `{error:{…}}` body. A wait timeout
-is a **result**, never an error.
+**ArrivaMail: Unlimited email addresses. Send unlimited emails. No daily limit. No monthly ceiling. Free sign-up.**
+
+Email for AI agents and the businesses that run them. Your agent gets its own address in one call, receives mail, picks out the verification code, and sends and replies.
 
 ## Install
 
 ```bash
-go get github.com/arrivamail/arrivamail-go
+go get github.com/arrivamail/arrivamail/sdk/go
 ```
 
-## Configuration
+Go 1.23 or newer. Standard library only. Safe for concurrent use.
 
-| Setting  | `NewClient(apiKey, baseURL)` | Environment          | Default                       |
-|----------|------------------------------|----------------------|-------------------------------|
-| API key  | first argument               | `ARRIVAMAIL_API_KEY`   | — (required)                  |
-| Base URL | second argument              | `ARRIVAMAIL_BASE_URL`  | `https://api.arrivamail.com` |
-
-Empty arguments fall back to the environment. A missing key returns a
-`*Error` with `Code == "missing_api_key"`.
-
-## Golden path (≤3 calls)
+## Quick start
 
 ```go
-package main
+client, err := arrivamail.NewClient("", "") // reads ARRIVAMAIL_API_KEY
+if err != nil { log.Fatal(err) }
 
-import (
-	"context"
-	"fmt"
-	"log"
-
-	arrivamail "github.com/arrivamail/arrivamail-go"
-)
-
-func main() {
-	ctx := context.Background()
-	client, err := arrivamail.NewClient("", "") // or NewClient(os.Getenv("ARRIVAMAIL_API_KEY"), "")
-	if err != nil {
-		log.Fatal(err)
-	}
-
-	inbox, err := client.CreateInbox(ctx, nil) // call 1 — address is live immediately
-	if err != nil {
-		log.Fatal(err)
-	}
-	fmt.Println("signup address:", inbox.Address)
-
-	// … use inbox.Address in a third-party signup (no SDK call) …
-
-	result, err := client.WaitForCode(ctx, inbox.ID, nil) // call 2 — code, already extracted
-	if err != nil {
-		log.Fatal(err)
-	}
-	if result.Status == "timeout" { // a result, not an error — resume with Since: string(*result.Cursor)
-		log.Fatal("no code yet; resume the wait")
-	}
-	fmt.Println("verification code:", result.Code)
-}
+inbox, err := client.CreateInbox(ctx, nil)
+if err != nil { log.Fatal(err) }
+// Use inbox.Address to sign up somewhere, then:
+result, err := client.WaitForCode(ctx, inbox.ID, nil)
+if err != nil { log.Fatal(err) }
+fmt.Println(result.Code)
 ```
 
-## Core surface
+A code that arrives before you start waiting is still found, and the same code is never returned twice.
 
-`CreateAccount`, `CreateAPIKey` / `ListAPIKeys` / `DeleteAPIKey`,
-`CreateInbox` / `ListInboxes` / `GetInbox` / `DeleteInbox`,
-`ListMessages`, `GetMessage`, `Send`, `Reply`,
-`WaitFor` (+ `WaitForCode` / `WaitForLink` / `WaitForMessage`),
-`Simulate` (test keys only), `VerificationJob` /
-`CheckVerificationJob` / `GetJob` / `ListJobs`,
-`Me`, `Usage`, `UsageSummary`, `UsageJobs`, and `Request` — a generic
-escape hatch covering every other route in `app/openapi.json`.
+## Give your agent email
 
-`WaitFor` takes a **total** timeout in seconds (default 60) and loops
-over the server's ≤120s per-request hold, advancing with the returned
-cursor. Send/create methods accept `arrivamail.WithIdempotencyKey(key)`,
-sent as the `Idempotency-Key` header:
+Any agent that speaks MCP can use ArrivaMail without a library: connect it to `https://api.arrivamail.com/mcp`. Agents can read `https://arrivamail.com/llms.txt` to learn the whole service.
 
-```go
-_, err := client.Send(ctx, &arrivamail.SendRequest{
-	FromInboxID: inbox.ID,
-	To:          []string{"friend@example.com"},
-	Subject:     "Hello",
-	Text:        "Sent through the Go SDK.",
-}, arrivamail.WithIdempotencyKey("signup-123-send"))
-```
+## Settings
 
-## Smoke test (local app, FAKE transport)
+| Setting | Environment variable | Default |
+|---|---|---|
+| API key | `ARRIVAMAIL_API_KEY` | none |
+| Base URL | `ARRIVAMAIL_BASE_URL` | `https://api.arrivamail.com` |
 
-Boot the app locally (transport is **FAKE** — no real mail is sent or
-received), then run the smoke command or the tagged test. Both mint an
-`ak_test_…` key with the bootstrap secret (Simulate requires a test
-key), simulate a code, and assert `WaitForCode` returns `042069`.
+## Safe by default
 
-```bash
-# terminal 1 — boot the app on a free port
-cd <server-repo>/app
-BOOTSTRAP_SECRET=<any-secret> PORT=8799 ARRIVAMAIL_TRANSPORT=fake npx tsx src/server.ts
+- Your key is only ever sent over https, and never follows a redirect to another host.
+- Every request has a time limit.
+- Errors carry a `code` and a next step your agent can act on.
+- A timed-out wait is a normal result, not an error.
+- New accounts deliver up to one email a second for their first seven days, and a person approves the first email to each new recipient unless you change that setting.
 
-# terminal 2 — run the smoke
-cd sdk/go
-export ARRIVAMAIL_API_KEY=<any-secret> ARRIVAMAIL_BASE_URL=http://127.0.0.1:8799
-go run ./cmd/smoke
-# or: go test -tags smoke -run TestSmokeGoldenPath -v .
-```
+## Prices
 
-Expected output ends with:
+Free: 3,000 emails a month. 50,000 for $16, 100,000 for $28, 200,000 for $69. Email addresses are free on every plan. [All prices](https://arrivamail.com/pricing)
 
-```
-SMOKE PASS: golden path returned code 042069 (transport: FAKE)
-```
+[Website](https://arrivamail.com) · [Docs](https://arrivamail.com/docs) · [Full API](https://api.arrivamail.com/openapi.json) · support@arrivamail.com
+
+MIT license.

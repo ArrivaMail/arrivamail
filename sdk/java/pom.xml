@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>com.arrivamail</groupId>
+  <artifactId>arrivamail</artifactId>
+  <version>0.2.0</version>
+  <packaging>jar</packaging>
+
+  <name>arrivamail</name>
+  <description>ArrivaMail Java client — thin, dependency-free SDK for the agent-first email API (receive-first: inboxes, wait-for-code/link/message, send, verification jobs).</description>
+  <url>https://arrivamail.com</url>
+
+  <licenses><license><name>MIT License</name><url>https://opensource.org/license/mit</url></license></licenses>
+  <developers><developer><name>ArrivaMail</name><email>support@arrivamail.com</email><url>https://arrivamail.com</url></developer></developers>
+  <scm><url>https://github.com/ArrivaMail/arrivamail</url><connection>scm:git:https://github.com/ArrivaMail/arrivamail.git</connection></scm>
+
+  <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <maven.compiler.release>17</maven.compiler.release>
+  </properties>
+
+  <!-- No dependencies: java.net.http + a minimal internal JSON layer only. -->
+  <dependencies>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.11.0</version>
+      </plugin>
+    </plugins>
+  </build>
+</project>

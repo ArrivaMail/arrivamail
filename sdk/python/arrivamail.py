@@ -13,6 +13,7 @@ ArrivaMailError carrying the server's typed error shape:
 """
 from __future__ import annotations
 
+import http.client
 import json
 import os
 import time
@@ -21,7 +22,30 @@ import urllib.parse
 import urllib.request
 
 __all__ = ["ArrivaMail", "ArrivaMailError"]
-__version__ = "0.1.0"
+__version__ = "0.2.0"
+
+
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    """The API never redirects. urllib would copy the Authorization header
+    to whatever host a redirect names, so a 3xx is an error here."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+_open = urllib.request.build_opener(_NoRedirect).open
+
+
+def _check_base(url):
+    u = urllib.parse.urlsplit(url)
+    local = u.hostname in ("localhost", "127.0.0.1", "::1")
+    if not (u.hostname and (u.scheme == "https" or (u.scheme == "http" and local))):
+        raise ArrivaMailError(
+            "ArrivaMail: base_url must use https (plain http is accepted only "
+            "for localhost), so an API key is never sent unencrypted.",
+            code="insecure_base_url",
+            next_action="Use https://api.arrivamail.com.")
+    return url
 
 
 class ArrivaMailError(Exception):
@@ -64,14 +88,26 @@ class ArrivaMail:
                 code="missing_api_key",
                 next_action="Pass api_key=… or set ARRIVAMAIL_API_KEY.")
         self.api_key = api_key
-        self.base_url = base_url.rstrip("/")
+        self.base_url = _check_base(base_url.rstrip("/"))
         self.timeout = timeout
+        # Per inbox created by this client: the instant after which mail is
+        # new. Starts at the inbox's creation and moves to each message a
+        # wait returns, so a code that lands before the wait begins is never
+        # missed and a code already returned is never returned twice.
+        self._marks = {}
+
+    def _mark(self, inbox_id, at):
+        if inbox_id and at:
+            if len(self._marks) >= 10000:
+                self._marks.clear()
+            self._marks[inbox_id] = at
 
     # -- transport ---------------------------------------------------------
     def _request(self, method, path, body=None, idempotency_key=None,
                  api_key=None, no_auth=False):
         data = json.dumps(body).encode() if body is not None else None
         req = urllib.request.Request(self.base_url + path, data=data, method=method)
+        req.add_header("User-Agent", f"arrivamail-python/{__version__}")
         if not no_auth:
             req.add_header("Authorization", f"Bearer {api_key or self.api_key}")
         if data is not None:
@@ -79,7 +115,7 @@ class ArrivaMail:
         if idempotency_key:
             req.add_header("Idempotency-Key", idempotency_key)
         try:
-            with urllib.request.urlopen(req, timeout=self.timeout) as res:
+            with _open(req, timeout=self.timeout) as res:
                 raw = res.read().decode("utf-8")
                 return json.loads(raw) if raw else None
         except urllib.error.HTTPError as e:
@@ -93,9 +129,9 @@ class ArrivaMail:
                 code=err.get("code") or f"http_{e.code}", status=e.code,
                 next_action=err.get("next_action"), request_id=err.get("request_id"),
                 details=err.get("details")) from None
-        except urllib.error.URLError as e:
+        except (urllib.error.URLError, OSError, http.client.HTTPException) as e:
             raise ArrivaMailError(
-                f"ArrivaMail: request to {path} failed: {e.reason}",
+                f"ArrivaMail: request to {path} failed: {getattr(e, 'reason', None) or e}",
                 code="network_error",
                 next_action="Check base_url / network and retry.") from None
 
@@ -112,12 +148,13 @@ class ArrivaMail:
         """
         base = (base_url or os.environ.get("ARRIVAMAIL_BASE_URL")
                 or "https://api.arrivamail.com").rstrip("/")
+        _check_base(base)
         data = json.dumps({"name": name} if name else {}).encode()
         req = urllib.request.Request(base + "/v1/sandbox/provision",
                                      data=data, method="POST")
         req.add_header("Content-Type", "application/json")
         try:
-            with urllib.request.urlopen(req, timeout=30) as res:
+            with _open(req, timeout=30) as res:
                 return json.loads(res.read().decode("utf-8"))
         except urllib.error.HTTPError as e:
             raw = e.read().decode("utf-8", "replace")
@@ -131,9 +168,9 @@ class ArrivaMail:
                 next_action=err.get("next_action"),
                 request_id=err.get("request_id"),
                 details=err.get("details")) from None
-        except urllib.error.URLError as e:
+        except (urllib.error.URLError, OSError, http.client.HTTPException) as e:
             raise ArrivaMailError(
-                f"ArrivaMail: provision request failed: {e.reason}",
+                f"ArrivaMail: provision request failed: {getattr(e, 'reason', None) or e}",
                 code="network_error",
                 next_action="Check base_url / network and retry.") from None
 
@@ -144,8 +181,11 @@ class ArrivaMail:
     # -- inboxes -----------------------------------------------------------
     def create_inbox(self, idempotency_key=None, **opts):
         """POST /v1/inboxes -> {id, address, inbox_token, expires_at, ...}"""
-        return self._request("POST", "/v1/inboxes", opts,
-                             idempotency_key=idempotency_key)
+        inbox = self._request("POST", "/v1/inboxes", opts,
+                              idempotency_key=idempotency_key)
+        if inbox:
+            self._mark(inbox.get("id"), inbox.get("created_at"))
+        return inbox
 
     def list_inboxes(self):
         """GET /v1/inboxes -> {data: [inbox...], next_cursor}"""
@@ -189,7 +229,7 @@ class ArrivaMail:
                                  code="validation_failed",
                                  next_action="Pass the id returned by create_inbox().")
         deadline = time.monotonic() + max(1, timeout)
-        cursor = since
+        cursor = since or self._marks.get(inbox_id)
         last = None
         while True:
             remaining = max(1, int(deadline - time.monotonic() + 0.999))
@@ -199,6 +239,8 @@ class ArrivaMail:
                 "from_contains": from_contains,
                 "subject_contains": subject_contains}))
             if result and result.get("status") == "matched":
+                if inbox_id in self._marks:
+                    self._mark(inbox_id, (result.get("message") or {}).get("received_at"))
                 return result
             last = result
             if result and result.get("cursor"):

@@ -73,7 +73,8 @@ It returns an API key, a ready inbox, and a `claim_url` the agent hands to its h
 - **Bring your own domain** — send under your own verified domain and reputation (SPF, DKIM and DMARC aligned).
 - **Pods** (Fleet) — group inboxes for multi-agent and multi-tenant setups.
 - **OAuth 2.1 with PKCE** for third-party apps, and **SSO (OIDC and SAML) with team MFA** for sponsors.
-- **Node, Python, PHP, Go, Rust and Elixir SDKs (sources under `sdk/`), a CLI and a local MCP bridge.**
+- **Libraries for 10 languages: Node.js/TypeScript, Python, Go, Rust, .NET, Java, PHP, Ruby, Elixir and Dart.** Plus Laravel, Symfony, NestJS, Better Auth, the Vercel Chat SDK, a CLI and a local MCP bridge. See [sdk](sdk).
+- **Ready-made agent tools** for OpenAI, Claude, the Vercel AI SDK, LangChain and LangGraph, inside the Node and Python libraries.
 
 ### Works with
 Quickstarts for 25 stacks: Next.js, Nuxt, SvelteKit, Remix, Astro, Express, Vercel Functions, Vercel AI SDK, Cloudflare Workers, AWS Lambda, Supabase Edge, LangChain, CrewAI, Mastra, FastAPI, Django, Flask, Rails, Laravel, WordPress, Spring Boot, .NET, Go, Rust (Axum) and Elixir (Phoenix).

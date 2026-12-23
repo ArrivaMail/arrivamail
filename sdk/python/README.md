@@ -1,89 +1,69 @@
-# arrivamail — Python client
+<img src="https://arrivamail.com/logo-512.png" alt="ArrivaMail" width="96">
 
-Standard-library only (`urllib`); no pip install, no dependencies. Copy
-`arrivamail.py` into your project (or put this directory on `PYTHONPATH`).
-Requires Python 3.9+.
+# ArrivaMail for Python
 
-## Golden path (agent, no human, no pre-existing key)
+**ArrivaMail: Unlimited email addresses. Send unlimited emails. No daily limit. No monthly ceiling. Free sign-up.**
 
-```python
-import os, sys
-sys.path.insert(0, "sdk/python")
-from arrivamail import ArrivaMail, ArrivaMailError
+Email for AI agents and the businesses that run them. Your agent gets its own address in one call, receives mail, picks out the verification code, and sends and replies.
 
-# Step 0 — provision: NO credential needed. Mints a fenced sandbox-live
-# account + API key, with inbox #1 pre-created and a claim_url for your
-# human sponsor in the response.
-prov = ArrivaMail.provision()                    # honours ARRIVAMAIL_BASE_URL
-os.environ["ARRIVAMAIL_API_KEY"] = prov["api_key"]
-inbox = prov["inbox"]                            # address is live now
+## Install
 
-wm = ArrivaMail()                                # key/base_url from env
-job = wm.verification_job(inbox_id=inbox["id"], timeout_s=300)
-print(job["status"], (job.get("result") or {}).get("code"))  # $0.01 only on completion
-
-report = wm.sponsor_report()                     # the artefact for your sponsor
-print(report["totals"], report["roi_summary"])
+```bash
+pip install arrivamail
 ```
 
-Env config: `ARRIVAMAIL_API_KEY` (ak_live_… / ak_test_… key, or an inbox
-token) and `ARRIVAMAIL_BASE_URL` (default `https://api.arrivamail.com`)
-are both honoured by the constructor and by `provision()`.
+Python 3.9 or newer. Standard library only.
 
-## Manual inbox flow
+## Quick start
 
 ```python
-inbox = wm.create_inbox()                        # 1 call — address is live now
-print(inbox["address"])                          # use it in a signup
-result = wm.wait_for(inbox["id"], for_="code")   # blocks ≤60s by default
-print(result["code"])                            # e.g. "042069" in test mode
+from arrivamail import ArrivaMail
+
+# No account yet? This makes one. No person, no card.
+mail = ArrivaMail(api_key=ArrivaMail.provision()["api_key"])
+
+inbox = mail.create_inbox()
+# Use inbox["address"] to sign up somewhere, then:
+print(mail.wait_for(inbox["id"], for_="code")["code"])
+
+mail.send(from_inbox_id=inbox["id"], to="ada@example.com", subject="Hello", text="It works.")
 ```
 
-## Methods
+A code that arrives before you start waiting is still found, and the same code is never returned twice.
 
-Golden path: `provision` (classmethod), `provision_sandbox`,
-`verification_job` / `create_verification_job`, `check_verification_job`,
-`get_job`, `list_jobs`, `resume_verification_job`, `sponsor_report`,
-`usage`, `usage_jobs`, `usage_summary`, `me`.
+## Give your agent email
 
-Inboxes & messages: `create_inbox`, `list_inboxes`, `get_inbox`,
-`delete_inbox`, `update_inbox`, `create_inboxes_batch`,
-`rotate_inbox_token`, `label_inbox`, `set_approval_policy`,
-`list_messages`, `get_message`, `get_message_record`, `mark_read`,
-`delete_message`, `forward`, `re_extract`, `wait_for`, `wait_for_code`,
-`wait_for_link`, `wait_for_message`, `send`, `reply`, `batch_send`,
-`get_batch`, `schedule`, `list_scheduled`, `cancel_scheduled`,
-`get_thread`, `list_threads`, `list_inbox_threads`, `get_thread_state`,
-`mark_thread_read`, `search`.
+```python
+from arrivamail_tools import AgentTools
+tools = AgentTools(mail)
 
-Sandbox: `simulate` — the documented test-arrival path. Test credentials
-(ak_test_… / itok_test_…) can call it, and so can a sandbox account's own
-key (including the key minted by `provision()`) on inboxes that account
-owns — no test key and no claim needed. Claimed/operator accounts get
-`404 sandbox_only`. See the docstring on `simulate` in arrivamail.py.
+tools.openai             # OpenAI function tools
+tools.anthropic          # Claude tools
+tools.langchain()        # LangChain and LangGraph tools (pip install arrivamail[langchain])
+tools.run(name, args)    # run the tool the model picked
+```
 
-Claim (human sponsor surface): `claim_start`, `claim_confirm`,
-`claim_signin`, `claim_signin_confirm`, `claim_session`, `claim_domains`,
-`claim_add_domain`, `claim_verify_domain`, `claim_account`.
+Seven tools: create an inbox, wait for a code, wait for a link, list messages, read a message, send, reply.
 
-Everything else (labels, rules, drafts, pods, approvals, contacts,
-templates, webhooks, api keys, allowlist/suppressions, guardrails,
-migrations, cost comparison): see the method docstrings in
-`arrivamail.py`, plus `request(method, path, ...)` — a raw escape hatch
-covering every REST route.
+## Settings
 
-## Behaviour worth knowing before you rely on it
+| Setting | Environment variable | Default |
+|---|---|---|
+| API key | `ARRIVAMAIL_API_KEY` | none |
+| Base URL | `ARRIVAMAIL_BASE_URL` | `https://api.arrivamail.com` |
 
-- **First sends to new real recipients are approval-held.** On an
-  account in the default approval guardrail mode, `send` may return
-  `{"status": "pending_approval", "approval_id": ...}` and not deliver.
-  Approving is a human/operator act — an agent key can never approve its
-  own sends, and allowlist changes need the same scope (agents may only
-  *propose*: `add_allowlist(pattern=..., propose=True)`). Sends to
-  simulation recipients (`@sim.arrivamail.test`) never park.
-- **`send`'s `to`** accepts one address string or a list of 1–10.
-- **Errors** raise `ArrivaMailError` with `.code`, `.message`,
-  `.next_action`, `.status` and `.request_id` from the API's typed error
-  shape. Read `.next_action` — it almost always names the remedy.
-- **A wait/job timeout is a result** (`{"status": "timeout", ...}`),
-  not an exception, and is never charged.
+## Safe by default
+
+- Your key is only ever sent over https, and never follows a redirect to another host.
+- Every request has a time limit.
+- Errors carry a `code` and a next step your agent can act on.
+- A timed-out wait is a normal result, not an error.
+- New accounts deliver up to one email a second for their first seven days, and a person approves the first email to each new recipient unless you change that setting.
+
+## Prices
+
+Free: 3,000 emails a month. 50,000 for $16, 100,000 for $28, 200,000 for $69. Email addresses are free on every plan. [All prices](https://arrivamail.com/pricing)
+
+[Website](https://arrivamail.com) · [Docs](https://arrivamail.com/docs) · [Full API](https://api.arrivamail.com/openapi.json) · support@arrivamail.com
+
+MIT license.

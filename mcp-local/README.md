@@ -1,4 +1,8 @@
+<img src="https://arrivamail.com/logo-512.png" alt="ArrivaMail" width="96">
+
 # arrivamail-mcp-local
+
+**ArrivaMail: Unlimited email addresses. Send unlimited emails. No daily limit. No monthly ceiling. Free sign-up.**
 
 A local **stdio MCP proxy** for [ArrivaMail](https://arrivamail.com) — email for AI agents.
 
@@ -68,7 +72,7 @@ other stdio MCP hosts:
 
 ## What you get
 
-The server's tool catalogue (18 tools: `create_inbox`, `wait_for_code`,
+The server's tool catalogue (25 tools: `create_inbox`, `wait_for_code`,
 `send_message`, …), scope-filtered by your credential: `tools/list` shows
 only the tools your key's scopes can use, and calling a hidden tool returns
 a typed `forbidden_scope` refusal naming the missing scopes.

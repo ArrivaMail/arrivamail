@@ -25,7 +25,7 @@ export interface ArrivaMailOptions {
   apiKey?: string;
   /** API host root (paths include /v1). Default https://api.arrivamail.com (ARRIVAMAIL_BASE_URL overrides) */
   baseUrl?: string;
-  fetchFn?: typeof fetch;
+  fetchFn?: typeof fetch; timeoutMs?: number;
 }
 
 export interface Inbox {
@@ -389,3 +389,5 @@ export class ArrivaMail {
 }
 
 export default ArrivaMail;
+
+export const VERSION: string;

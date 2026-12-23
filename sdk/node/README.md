@@ -1,61 +1,70 @@
-# arrivamail (Node)
+<img src="https://arrivamail.com/logo-512.png" alt="ArrivaMail" width="96">
 
-Dependency-free Node >= 18 client for ArrivaMail — receive-first email for AI agents.
+# ArrivaMail for Node.js and TypeScript
 
-## Install / use
+**ArrivaMail: Unlimited email addresses. Send unlimited emails. No daily limit. No monthly ceiling. Free sign-up.**
 
-```js
-import { ArrivaMail, ArrivaMailError } from "arrivamail";
-// or, from a local pack: import { ArrivaMail } from "./arrivamail.mjs";
+Email for AI agents and the businesses that run them. Your agent gets its own address in one call, receives mail, picks out the verification code, and sends and replies.
+
+## Install
+
+```bash
+npm install arrivamail
 ```
 
-Configuration: `new ArrivaMail({ apiKey, baseUrl })`, or zero-config from the
-environment — `ARRIVAMAIL_API_KEY` and `ARRIVAMAIL_BASE_URL` are read when the
-arguments are omitted.
+Node 18 or newer. ES modules and CommonJS. No dependencies.
 
-## Golden path
+## Quick start
 
 ```js
-// 1. Provision — NO credential, NO human. Inbox #1 is pre-created.
-const prov = await ArrivaMail.provision();
-const am = new ArrivaMail({ apiKey: prov.api_key });
+import { ArrivaMail } from "arrivamail";
 
-// 2. Verification job — completes when a matching inbound mail exists.
-//    Rehearsing? am.simulate(prov.inbox.id, { scenario: "code" }) delivers
-//    fixture mail to your own sandbox inbox (code 042069) — the sandbox
-//    key can call it directly; no test key, no claim.
-const job = await am.verificationJob({ inbox_id: prov.inbox.id, timeout_s: 300 });
-console.log(job.status, job.result?.code); // $0.01 only on completion; timeouts free
+// No account yet? This makes one. No person, no card.
+const { api_key } = await ArrivaMail.provision();
+const mail = new ArrivaMail({ apiKey: api_key });
 
-// 3. Claim (human sponsor) — the sandbox key can NEVER claim itself.
-//    Hand prov.claim_url to the sponsor, or programmatically:
-//    am.claimStart(token, { email }) -> 6-digit code emailed to an
-//    EXTERNAL sponsor address -> am.claimConfirm(token, { code })
-//    -> { claimed, sponsor_session, ... }
-//    Claiming upgrades the tier and adds webhooks:manage + keys:manage
-//    to the EXISTING api key.
+const inbox = await mail.createInbox();
+// Use inbox.address to sign up somewhere, then:
+const { code } = await mail.waitFor({ inboxId: inbox.id, for: "code" });
+
+await mail.send({ fromInboxId: inbox.id, to: ["ada@example.com"], subject: "Hello", text: "It works." });
 ```
 
-## Ordering constraints (learned the hard way)
+A code that arrives before you start waiting is still found, and the same code is never returned twice.
 
-- `simulate()` works with a test key (ak_test_…) **or** a sandbox
-  account's own key on its own inboxes. A *claimed* account's live key
-  gets 404 `sandbox_only` — rehearse claimed accounts with a test key.
-- Test keys are minted with `createApiKey({ mode: "test", scopes: [...] })`,
-  which requires **keys:manage — claim-gated** for self-provisioned
-  accounts (the claim grants it to the existing key; operators always hold it).
-- `createWebhook()` requires **webhooks:manage — claim-gated** — and a public
-  https URL; loopback/localhost URLs are refused (400 `webhook_url_invalid`).
-  There is deliberately no local-development delivery path; use
-  `testWebhook()` on a test key for delivery rehearsals.
-- `testWebhook()` only accepts a **test key that itself carries
-  webhooks:manage** — mint it with `scopes: ["webhooks:manage", ...]`.
-- First sends to new **real** recipients park as `pending_approval` under
-  the default guardrail (a human approves; approval remembers the
-  recipient). Sends to simulation recipients never park. The provision
-  response discloses this up front (`first_send_approval`).
+## Give your agent email
 
-## Errors
+```js
+import { agentTools } from "arrivamail/tools";
+const tools = agentTools(mail);
 
-Every failure throws `ArrivaMailError` with `{ status, code, message,
-nextAction, requestId }` mirroring the server's typed error shape.
+tools.openai;                              // OpenAI function tools
+tools.anthropic;                           // Claude tools
+tools.aiSdk(await import("ai"));           // Vercel AI SDK tools
+await tools.run(name, args);               // run the tool the model picked
+```
+
+Seven tools: create an inbox, wait for a code, wait for a link, list messages, read a message, send, reply.
+
+## Settings
+
+| Setting | Environment variable | Default |
+|---|---|---|
+| API key | `ARRIVAMAIL_API_KEY` | none |
+| Base URL | `ARRIVAMAIL_BASE_URL` | `https://api.arrivamail.com` |
+
+## Safe by default
+
+- Your key is only ever sent over https, and never follows a redirect to another host.
+- Every request has a time limit.
+- Errors carry a `code` and a next step your agent can act on.
+- A timed-out wait is a normal result, not an error.
+- New accounts deliver up to one email a second for their first seven days, and a person approves the first email to each new recipient unless you change that setting.
+
+## Prices
+
+Free: 3,000 emails a month. 50,000 for $16, 100,000 for $28, 200,000 for $69. Email addresses are free on every plan. [All prices](https://arrivamail.com/pricing)
+
+[Website](https://arrivamail.com) · [Docs](https://arrivamail.com/docs) · [Full API](https://api.arrivamail.com/openapi.json) · support@arrivamail.com
+
+MIT license.

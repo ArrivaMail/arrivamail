@@ -1,1 +1,41 @@
-{"bin":{"arrivamail-mcp-local":"index.mjs"},"description":"Local stdio MCP proxy for ArrivaMail — bridges stdio MCP clients (Claude Code, Cursor, …) to the ArrivaMail streamable-HTTP MCP endpoint. Zero dependencies.","engines":{"node":">=18"},"files":["index.mjs","README.md"],"keywords":["mcp","model-context-protocol","email","arrivamail","ai-agents"],"license":"MIT","name":"arrivamail-mcp-local","scripts":{"check":"node --check index.mjs"},"type":"module","version":"0.1.0"}
+{
+  "bin": {
+    "arrivamail-mcp-local": "index.mjs"
+  },
+  "description": "Local stdio MCP proxy for ArrivaMail — bridges stdio MCP clients (Claude Code, Cursor, …) to the ArrivaMail streamable-HTTP MCP endpoint. Zero dependencies.",
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "index.mjs",
+    "README.md",
+    "LICENSE"
+  ],
+  "homepage": "https://arrivamail.com",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "email",
+    "arrivamail",
+    "ai-agents"
+  ],
+  "license": "MIT",
+  "name": "arrivamail-mcp-local",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ArrivaMail/arrivamail.git",
+    "directory": "sdk/mcp-local"
+  },
+  "scripts": {
+    "check": "node --check index.mjs"
+  },
+  "type": "module",
+  "version": "0.2.0",
+  "bugs": {
+    "email": "support@arrivamail.com"
+  },
+  "author": "ArrivaMail <support@arrivamail.com>",
+  "publishConfig": {
+    "access": "public"
+  }
+}

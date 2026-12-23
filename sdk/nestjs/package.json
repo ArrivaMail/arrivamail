@@ -1,0 +1,53 @@
+{
+  "dependencies": {
+    "arrivamail": "^0.2.0"
+  },
+  "description": "ArrivaMail for NestJS — a DynamicModule wrapping the arrivamail Node client: inject ArrivaMailService (or the client itself) anywhere.",
+  "devDependencies": {
+    "@nestjs/common": "^10.0.0",
+    "reflect-metadata": "^0.2.0",
+    "rxjs": "^7.0.0",
+    "typescript": "^5.4.0"
+  },
+  "license": "MIT",
+  "main": "dist/index.js",
+  "name": "arrivamail-nestjs",
+  "peerDependencies": {
+    "@nestjs/common": "^10.0.0",
+    "reflect-metadata": "^0.2.0",
+    "rxjs": "^7.0.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "type": "commonjs",
+  "types": "dist/index.d.ts",
+  "version": "0.2.0",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "homepage": "https://arrivamail.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ArrivaMail/arrivamail.git",
+    "directory": "sdk/nestjs"
+  },
+  "bugs": {
+    "email": "support@arrivamail.com"
+  },
+  "author": "ArrivaMail <support@arrivamail.com>",
+  "keywords": [
+    "email",
+    "ai-agents",
+    "otp",
+    "verification",
+    "inbox",
+    "mcp",
+    "email-api"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}

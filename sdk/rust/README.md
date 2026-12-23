@@ -1,110 +1,58 @@
-# arrivamail — Rust SDK
+<img src="https://arrivamail.com/logo-512.png" alt="ArrivaMail" width="96">
 
-Thin async Rust client for [ArrivaMail](https://api.arrivamail.com), the
-agent-first email API: create an inbox, use its address in a third-party
-signup, and wait for the verification code — no polling, no IMAP.
+# ArrivaMail for Rust
 
-Built on `reqwest` (rustls, no OpenSSL) + `tokio`. Bodies and responses are
-`serde_json::Value` — a deliberately thin client, so the wire shape is the
-model. API failures return a typed `ArrivaMailError` carrying
-`status / code / message / next_action / request_id / details`, parsed from
-the server's `{ error: { … } }` shape. Network failures use
-`code = "network_error"`.
+**ArrivaMail: Unlimited email addresses. Send unlimited emails. No daily limit. No monthly ceiling. Free sign-up.**
+
+Email for AI agents and the businesses that run them. Your agent gets its own address in one call, receives mail, picks out the verification code, and sends and replies.
 
 ## Install
 
-```toml
-[dependencies]
-arrivamail = "0.1"
-tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
-serde_json = "1"
-```
-
-Or with cargo:
-
 ```bash
-cargo add arrivamail tokio serde_json
+cargo add arrivamail
 ```
 
-## Configuration
+Async, on tokio and reqwest with rustls.
 
-| Setting | Constructor | Environment | Default |
-|---|---|---|---|
-| API key | `ArrivaMailConfig::api_key(…)` | `ARRIVAMAIL_API_KEY` | — (required; missing = typed `missing_api_key` error) |
-| Base URL | `ArrivaMailConfig::base_url(…)` | `ARRIVAMAIL_BASE_URL` | `https://api.arrivamail.com` (trailing `/` stripped) |
+## Quick start
 
 ```rust
-use arrivamail::{ArrivaMail, ArrivaMailConfig};
-
-let wm = ArrivaMail::from_env()?; // ARRIVAMAIL_API_KEY / ARRIVAMAIL_BASE_URL
-// or explicitly:
-let wm = ArrivaMail::new(ArrivaMailConfig::new().api_key("ak_live_…"))?;
-```
-
-Every request sends `Authorization: Bearer <key>`. Send/create methods
-accept an optional idempotency key (`Option<&str>`, sent as the
-`Idempotency-Key` header; replay on the same body, `409
-idempotency_conflict` on a different one).
-
-## Golden path (3 calls)
-
-```rust
+use arrivamail::{ArrivaMail, WaitFor, WaitOptions};
 use serde_json::json;
-use arrivamail::{WaitFor, WaitOptions, ArrivaMail};
 
-#[tokio::main]
-async fn main() -> Result<(), arrivamail::ArrivaMailError> {
-    let wm = ArrivaMail::from_env()?;
-
-    let inbox = wm.create_inbox(json!({}), None).await?;   // call 1 — address is live immediately
-    // … use inbox["address"] in a third-party signup …    (no SDK call)
-    let result = wm
-        .wait_for(inbox["id"].as_str().unwrap(), WaitOptions::new(WaitFor::Code))
-        .await?;                                           // call 2 — wait_for_code(…) works too
-    println!("code: {}", result["code"]);
-    Ok(())
-}
+let mail = ArrivaMail::from_env()?; // reads ARRIVAMAIL_API_KEY
+let inbox = mail.create_inbox(json!({}), None).await?;
+// Use inbox["address"] to sign up somewhere, then:
+let id = inbox["id"].as_str().unwrap();
+let result = mail.wait_for(id, WaitOptions::new(WaitFor::Code)).await?;
+println!("{}", result["code"]);
 ```
 
-`wait_for` takes a **total** timeout in seconds (default 60). The server
-holds each request at most 120 s, so the client loops, advancing via the
-returned cursor. A timeout is a **value**, never an error:
-`{ status: "timeout", waited_ms, for, cursor }` — resume with
-`WaitOptions::since(cursor)`. On a match:
-`{ status: "matched", message, code?, links?, … }`.
+A code that arrives before you start waiting is still found, and the same code is never returned twice.
 
-## Core surface
+## Give your agent email
 
-| Rust method | REST |
-|---|---|
-| `create_account(body, idem?)` | `POST /v1/accounts` |
-| `create_api_key(body, idem?)` / `list_api_keys()` / `delete_api_key(id)` | `POST\|GET /v1/api-keys`, `DELETE /v1/api-keys/{id}` |
-| `create_inbox(body, idem?)` / `list_inboxes()` / `get_inbox(id)` / `delete_inbox(id)` | `POST\|GET /v1/inboxes`, `GET\|DELETE /v1/inboxes/{id}` |
-| `list_messages(inbox_id, opts)` | `GET /v1/inboxes/{id}/messages` |
-| `get_message(id, mark_read)` | `GET /v1/messages/{id}` |
-| `send(SendRequest, idem?)` / `send_json(body, idem?)` | `POST /v1/messages/send` |
-| `reply(id, ReplyRequest, idem?)` | `POST /v1/messages/{id}/reply` |
-| `wait_for(id, WaitOptions)` / `wait_for_code` / `wait_for_link` / `wait_for_message` | `GET /v1/inboxes/{id}/wait?for=…` |
-| `simulate(inbox_id, body)` (test keys only) | `POST /v1/sandbox/inboxes/{id}/simulate` |
-| `verification_job(body, idem?)` | `POST /v1/jobs/verification` |
-| `check_verification_job(id, body)` | `POST /v1/jobs/verification/{id}/check` |
-| `get_job(id)` / `list_jobs()` | `GET /v1/jobs/{id}`, `GET /v1/jobs` |
-| `me()` | `GET /v1/me` |
-| `usage()` | `GET /v1/me/usage` |
-| `usage_summary()` / `usage_jobs()` | `GET /v1/usage`, `GET /v1/usage/jobs` |
-| `request(method, path, body?)` / `request_with_idempotency(…)` | any method + path (escape hatch) |
+Any agent that speaks MCP can use ArrivaMail without a library: connect it to `https://api.arrivamail.com/mcp`. Agents can read `https://arrivamail.com/llms.txt` to learn the whole service.
 
-## Smoke test (local app, FAKE transport)
+## Settings
 
-```bash
-cd <server-repo>/app
-BOOTSTRAP_SECRET=<any-secret> PORT=8799 ARRIVAMAIL_TRANSPORT=fake npx tsx src/server.ts
+| Setting | Environment variable | Default |
+|---|---|---|
+| API key | `ARRIVAMAIL_API_KEY` | none |
+| Base URL | `ARRIVAMAIL_BASE_URL` | `https://api.arrivamail.com` |
 
-# in this crate:
-ARRIVAMAIL_API_KEY=<that secret> ARRIVAMAIL_BASE_URL=http://127.0.0.1:8799 \
-  cargo run --example smoke
-# → createInbox → simulate("code") → waitForCode returns 042069 (FAKE transport)
-```
+## Safe by default
 
-The smoke example is env-gated: without `ARRIVAMAIL_API_KEY` it prints a
-skip line and exits 0.
+- Your key is only ever sent over https, and never follows a redirect to another host.
+- Every request has a time limit.
+- Errors carry a `code` and a next step your agent can act on.
+- A timed-out wait is a normal result, not an error.
+- New accounts deliver up to one email a second for their first seven days, and a person approves the first email to each new recipient unless you change that setting.
+
+## Prices
+
+Free: 3,000 emails a month. 50,000 for $16, 100,000 for $28, 200,000 for $69. Email addresses are free on every plan. [All prices](https://arrivamail.com/pricing)
+
+[Website](https://arrivamail.com) · [Docs](https://arrivamail.com/docs) · [Full API](https://api.arrivamail.com/openapi.json) · support@arrivamail.com
+
+MIT license.

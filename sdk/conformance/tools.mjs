@@ -1,0 +1,5 @@
+import {createRequire} from "node:module"; const rq=createRequire("./node_modules/x.js"); const {ArrivaMail}=rq("arrivamail"); const {agentTools}=rq("arrivamail/tools"); const ai=await import("/tmp/ai/node_modules/ai/dist/index.mjs").catch(()=>rq("ai"));
+const c=new ArrivaMail({apiKey:process.env.CK}); const t=agentTools(c); const i=await t.run("create_inbox",{label:"x"}); await c.simulate(i.id);
+console.log("code",JSON.stringify(await t.run("wait_for_code",JSON.stringify({inbox_id:i.id,timeout_seconds:5})))); console.log("again",(await t.run("wait_for_code",{inbox_id:i.id,timeout_seconds:1})).status);
+console.log("bad",(await t.run("read_message",{message_id:"nope"})).error,(await t.run("zzz")).error,(await t.run("create_inbox","{")).error);
+const v=t.aiSdk(ai); const j=await v.create_inbox.execute({}); console.log("aisdk",Object.keys(v).length,!!j.address); console.log("send",JSON.stringify(await t.run("send_email",{from_inbox_id:i.id,to:j.address,subject:"hi",text:"yo"})).slice(0,120));

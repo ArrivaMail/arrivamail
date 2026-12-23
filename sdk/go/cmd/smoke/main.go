@@ -18,7 +18,7 @@ import (
 	"os"
 	"time"
 
-	arrivamail "github.com/arrivamail/arrivamail-go"
+	arrivamail "github.com/arrivamail/arrivamail/sdk/go"
 )
 
 func fatal(format string, args ...any) {

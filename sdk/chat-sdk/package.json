@@ -1,0 +1,49 @@
+{
+  "name": "arrivamail-chat-sdk",
+  "version": "0.2.0",
+  "description": "ArrivaMail adapter for the Vercel Chat SDK (chat) — email as a chat platform: inbound mail becomes chat messages, replies go back out as email.",
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "arrivamail": "^0.2.0"
+  },
+  "peerDependencies": {
+    "chat": "^4.0.0"
+  },
+  "devDependencies": {
+    "chat": "^4.0.0",
+    "typescript": "^5.4.0"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "homepage": "https://arrivamail.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ArrivaMail/arrivamail.git",
+    "directory": "sdk/chat-sdk"
+  },
+  "bugs": {
+    "email": "support@arrivamail.com"
+  },
+  "author": "ArrivaMail <support@arrivamail.com>",
+  "keywords": [
+    "email",
+    "ai-agents",
+    "otp",
+    "verification",
+    "inbox",
+    "mcp",
+    "email-api"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}

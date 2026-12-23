@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <PackageId>ArrivaMail</PackageId>
+    <Version>0.2.0</Version>
+    <Authors>ArrivaMail</Authors>
+    <Description>ArrivaMail — receive-first email API for AI agents. Provision an inbox in one call, block on WaitForCodeAsync for an already-extracted verification code, send and reply from the same inbox.</Description>
+    <PackageProjectUrl>https://arrivamail.com</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/ArrivaMail/arrivamail</RepositoryUrl>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageTags>email;ai-agents;otp;verification;mcp</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <!-- The smoke console project lives under smoke/ and is not part of the package. -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);smoke/**</DefaultItemExcludes>
+  </PropertyGroup>
+
+  <!-- No external dependencies: HttpClient + System.Text.Json only. -->
+
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+</Project>

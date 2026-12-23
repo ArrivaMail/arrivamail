@@ -1,0 +1,53 @@
+{
+  "dependencies": {
+    "arrivamail": "^0.2.0"
+  },
+  "description": "ArrivaMail for Better Auth — drop-in sendVerificationEmail / sendResetPassword handlers that deliver Better Auth's verification and password-reset mail through ArrivaMail (POST /v1/messages/send).",
+  "devDependencies": {
+    "typescript": "^5.4.0"
+  },
+  "license": "MIT",
+  "main": "dist/index.js",
+  "name": "arrivamail-better-auth",
+  "peerDependencies": {
+    "better-auth": "^1.0.0"
+  },
+  "peerDependenciesMeta": {
+    "better-auth": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "type": "commonjs",
+  "types": "dist/index.d.ts",
+  "version": "0.2.0",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "homepage": "https://arrivamail.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ArrivaMail/arrivamail.git",
+    "directory": "sdk/better-auth"
+  },
+  "bugs": {
+    "email": "support@arrivamail.com"
+  },
+  "author": "ArrivaMail <support@arrivamail.com>",
+  "keywords": [
+    "email",
+    "ai-agents",
+    "otp",
+    "verification",
+    "inbox",
+    "mcp",
+    "email-api"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}

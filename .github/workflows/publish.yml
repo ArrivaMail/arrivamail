@@ -1,0 +1,59 @@
+# Publishes one library to its registry. Started by hand, one at a time.
+# No registry password or key is stored: each registry trusts this workflow.
+name: Publish a library
+on:
+  workflow_dispatch:
+    inputs:
+      library:
+        description: Which library
+        required: true
+        type: choice
+        options: [node, mcp-local, better-auth, nestjs, chat-sdk, python, rust, ruby]
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  npm:
+    if: contains(fromJSON('["node","mcp-local","better-auth","nestjs","chat-sdk"]'), inputs.library)
+    runs-on: ubuntu-latest
+    environment: release
+    defaults: { run: { working-directory: "sdk/${{ inputs.library }}" } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, registry-url: "https://registry.npmjs.org" }
+      - run: if [ -f tsconfig.json ]; then npm install --ignore-scripts && npx tsc -p tsconfig.json; fi
+      - run: npm publish --access public
+  python:
+    if: inputs.library == 'python'
+    runs-on: ubuntu-latest
+    environment: release
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: pip install build && python -m build sdk/python
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with: { packages-dir: sdk/python/dist }
+  rust:
+    if: inputs.library == 'rust'
+    runs-on: ubuntu-latest
+    environment: release
+    steps:
+      - uses: actions/checkout@v4
+      - uses: rust-lang/crates-io-auth-action@v1
+        id: auth
+      - run: cargo publish
+        working-directory: sdk/rust
+        env: { CARGO_REGISTRY_TOKEN: "${{ steps.auth.outputs.token }}" }
+  ruby:
+    if: inputs.library == 'ruby'
+    runs-on: ubuntu-latest
+    environment: release
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with: { ruby-version: "3.3" }
+      - uses: rubygems/configure-rubygems-credentials@main
+      - run: gem build arrivamail.gemspec -o a.gem && gem push a.gem
+        working-directory: sdk/ruby

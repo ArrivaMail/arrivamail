@@ -29,8 +29,20 @@ namespace ArrivaMail;
  */
 class Client
 {
+    public const VERSION = '0.2.0';
+
     private ?string $apiKey;
     private string $baseUrl;
+
+    /**
+     * Per inbox created by this client: the instant after which mail is new.
+     * Starts at creation and moves to each message a wait returns, so a code
+     * that lands before the wait begins is never missed and a code already
+     * returned is never returned twice.
+     *
+     * @var array<string, string>
+     */
+    private array $marks = [];
 
     /** Per-request curl timeout in seconds (the wait loop raises it past its hold). */
     private int $timeout;
@@ -68,6 +80,16 @@ class Client
             $base = ($env === false || $env === '') ? 'https://api.arrivamail.com' : $env;
         }
         $this->baseUrl = rtrim($base, '/');
+        $parts = parse_url($this->baseUrl) ?: [];
+        $scheme = strtolower($parts['scheme'] ?? '');
+        $local = in_array($parts['host'] ?? '', ['localhost', '127.0.0.1', '[::1]'], true);
+        if (!isset($parts['host']) || !($scheme === 'https' || ($scheme === 'http' && $local))) {
+            throw new ArrivaMailException([
+                'code' => 'insecure_base_url',
+                'message' => 'ArrivaMail: baseUrl must use https (plain http is accepted only for localhost), so an API key is never sent unencrypted.',
+                'nextAction' => 'Use https://api.arrivamail.com.',
+            ]);
+        }
     }
 
     // ------------------------------------------------------------------
@@ -133,6 +155,9 @@ class Client
             CURLOPT_CUSTOMREQUEST => $method,
             CURLOPT_HTTPHEADER => $headers,
             CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_FOLLOWLOCATION => false,
+            CURLOPT_CONNECTTIMEOUT => 15,
+            CURLOPT_USERAGENT => 'arrivamail-php/' . self::VERSION,
             CURLOPT_TIMEOUT => $timeoutSeconds ?? $this->timeout,
         ]);
         if ($payload !== null) {
@@ -248,7 +273,20 @@ class Client
     public function createInbox(array $opts = [], ?string $idempotencyKey = null): ?array
     {
         $key = self::takeIdempotencyKey($opts, $idempotencyKey);
-        return $this->doRequest('POST', '/v1/inboxes', $opts, $key, null);
+        $inbox = $this->doRequest('POST', '/v1/inboxes', $opts, $key, null);
+        $this->mark($inbox['id'] ?? null, $inbox['created_at'] ?? null);
+        return $inbox;
+    }
+
+    private function mark(?string $inboxId, ?string $at): void
+    {
+        if ($inboxId === null || $at === null) {
+            return;
+        }
+        if (count($this->marks) >= 10000) {
+            $this->marks = [];
+        }
+        $this->marks[$inboxId] = $at;
     }
 
     /** GET /v1/inboxes → { data: [inbox…], next_cursor } */
@@ -365,7 +403,7 @@ class Client
         }
         $want = (string) ($opts['for'] ?? 'message');
         $timeout = max(1, (int) ($opts['timeout'] ?? 60));
-        $cursor = $opts['since'] ?? null;
+        $cursor = $opts['since'] ?? $this->marks[$inboxId] ?? null;
         $fromContains = $opts['fromContains'] ?? $opts['from_contains'] ?? null;
         $subjectContains = $opts['subjectContains'] ?? $opts['subject_contains'] ?? null;
 
@@ -391,6 +429,9 @@ class Client
                 $hold + 30
             );
             if ($result !== null && ($result['status'] ?? null) === 'matched') {
+                if (isset($this->marks[$inboxId])) {
+                    $this->mark($inboxId, $result['message']['received_at'] ?? null);
+                }
                 return $result;
             }
             $last = $result;

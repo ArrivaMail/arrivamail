@@ -1,9 +1,12 @@
 [package]
 name = "arrivamail"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
 description = "Thin async Rust client for ArrivaMail, the agent-first email API (receive-first: inboxes, wait-for-code/link/message, send/reply, verification jobs)."
-license = "MIT OR Apache-2.0"
+license = "MIT"
+readme = "README.md"
+homepage = "https://arrivamail.com"
+repository = "https://github.com/ArrivaMail/arrivamail"
 keywords = ["email", "otp", "verification", "agents"]
 categories = ["api-bindings", "email"]
 

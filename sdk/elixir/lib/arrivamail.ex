@@ -26,7 +26,7 @@ defmodule ArrivaMail do
 
       {:ok, inbox} = ArrivaMail.create_inbox(client)
       # use inbox["address"] in a third-party signup, then:
-      {:ok, result} = ArrivaMail.wait_for_code(client, inbox["id"])
+      {:ok, result} = ArrivaMail.wait_for_code(client, inbox)
       result["code"] # already extracted as JSON
   """
 
@@ -64,6 +64,24 @@ defmodule ArrivaMail do
   def provision_sandbox(client \\ %__MODULE__{}),
     do: request(client, :post, "/v1/sandbox/provision", %{}, auth: false)
 
+  @doc """
+  POST /v1/api-keys — mint an API key (requires a credential carrying
+  the keys:manage scope). opts may carry "scopes" (list of scope
+  strings), "mode" ("live" or "test" — a test key is an ak_test_… key),
+  "name" and "inbox_allowlist". The response carries the raw key once,
+  under "api_key".
+  """
+  @spec create_api_key(t(), map()) :: {:ok, map()} | {:error, ArrivaMail.Error.t()}
+  def create_api_key(client, opts \\ %{}), do: request(client, :post, "/v1/api-keys", opts)
+
+  @spec list_api_keys(t()) :: {:ok, map()} | {:error, ArrivaMail.Error.t()}
+  def list_api_keys(client), do: request(client, :get, "/v1/api-keys")
+
+  @doc "DELETE /v1/api-keys/{id} — revoke an API key."
+  @spec delete_api_key(t(), String.t()) :: {:ok, map()} | {:error, ArrivaMail.Error.t()}
+  def delete_api_key(client, key_id),
+    do: request(client, :delete, "/v1/api-keys/#{enc(key_id)}")
+
   @doc "POST /v1/inboxes — a live receiving inbox, immediately."
   @spec create_inbox(t(), map()) :: {:ok, map()} | {:error, ArrivaMail.Error.t()}
   def create_inbox(client, opts \\ %{}), do: request(client, :post, "/v1/inboxes", opts)
@@ -72,7 +90,7 @@ defmodule ArrivaMail do
   def list_inboxes(client), do: request(client, :get, "/v1/inboxes")
 
   @spec get_inbox(t(), String.t()) :: {:ok, map()} | {:error, ArrivaMail.Error.t()}
-  def get_inbox(client, inbox_id), do: request(client, :get, "/v1/inboxes/#{inbox_id}")
+  def get_inbox(client, inbox_id), do: request(client, :get, "/v1/inboxes/#{enc(inbox_id)}")
 
   @doc "POST /v1/messages/send — opts carries from_inbox_id (or from), to, subject, text/html, attachments, tags."
   @spec send(t(), map()) :: {:ok, map()} | {:error, ArrivaMail.Error.t()}
@@ -81,36 +99,43 @@ defmodule ArrivaMail do
   @doc "POST /v1/messages/{id}/reply — threading is set server-side."
   @spec reply(t(), String.t(), map()) :: {:ok, map()} | {:error, ArrivaMail.Error.t()}
   def reply(client, message_id, opts),
-    do: request(client, :post, "/v1/messages/#{message_id}/reply", opts)
+    do: request(client, :post, "/v1/messages/#{enc(message_id)}/reply", opts)
 
   @spec get_message(t(), String.t()) :: {:ok, map()} | {:error, ArrivaMail.Error.t()}
-  def get_message(client, message_id), do: request(client, :get, "/v1/messages/#{message_id}")
+  def get_message(client, message_id), do: request(client, :get, "/v1/messages/#{enc(message_id)}")
 
   @doc """
   GET /v1/inboxes/{id}/wait — the blocking server-side wait. A timeout
   returns {:ok, %{"status" => "timeout", "cursor" => …}} (HTTP 200);
   resume with `since: cursor`.
   """
-  @spec wait_for(t(), String.t(), keyword()) :: {:ok, map()} | {:error, ArrivaMail.Error.t()}
-  def wait_for(client, inbox_id, opts \\ []) do
+  @spec wait_for(t(), String.t() | map(), keyword()) :: {:ok, map()} | {:error, ArrivaMail.Error.t()}
+  def wait_for(client, inbox, opts \\ [])
+
+  # Pass the inbox map from create_inbox/2: mail that landed between
+  # creating the inbox and starting the wait is then found too.
+  def wait_for(client, %{"id" => id} = inbox, opts),
+    do: wait_for(client, id, Keyword.put_new(opts, :since, inbox["created_at"]))
+
+  def wait_for(client, inbox_id, opts) when is_binary(inbox_id) do
     query =
       [
         for: Keyword.get(opts, :for, "code"),
         timeout: Keyword.get(opts, :timeout, 120),
         since: Keyword.get(opts, :since),
-        from: Keyword.get(opts, :from),
-        subject: Keyword.get(opts, :subject)
+        from_contains: Keyword.get(opts, :from_contains, Keyword.get(opts, :from)),
+        subject_contains: Keyword.get(opts, :subject_contains, Keyword.get(opts, :subject))
       ]
       |> Enum.reject(fn {_k, v} -> is_nil(v) end)
       |> URI.encode_query()
 
-    request(client, :get, "/v1/inboxes/#{inbox_id}/wait?#{query}")
+    request(client, :get, "/v1/inboxes/#{enc(inbox_id)}/wait?#{query}")
   end
 
-  @spec wait_for_code(t(), String.t(), keyword()) ::
+  @spec wait_for_code(t(), String.t() | map(), keyword()) ::
           {:ok, map()} | {:error, ArrivaMail.Error.t()}
-  def wait_for_code(client, inbox_id, opts \\ []),
-    do: wait_for(client, inbox_id, Keyword.put(opts, :for, "code"))
+  def wait_for_code(client, inbox, opts \\ []),
+    do: wait_for(client, inbox, Keyword.put(opts, :for, "code"))
 
   @doc "POST /v1/jobs/verification — the one-call verification job: billed $0.01 only on completion."
   @spec verification_job(t(), String.t(), keyword()) ::
@@ -124,12 +149,12 @@ defmodule ArrivaMail do
   end
 
   @spec get_job(t(), String.t()) :: {:ok, map()} | {:error, ArrivaMail.Error.t()}
-  def get_job(client, job_id), do: request(client, :get, "/v1/jobs/#{job_id}")
+  def get_job(client, job_id), do: request(client, :get, "/v1/jobs/#{enc(job_id)}")
 
   @doc "POST /v1/sandbox/inboxes/{id}/simulate — deterministic fixture mail (default code 042069)."
   @spec simulate(t(), String.t(), String.t()) :: {:ok, map()} | {:error, ArrivaMail.Error.t()}
   def simulate(client, inbox_id, scenario \\ "code"),
-    do: request(client, :post, "/v1/sandbox/inboxes/#{inbox_id}/simulate", %{"scenario" => scenario})
+    do: request(client, :post, "/v1/sandbox/inboxes/#{enc(inbox_id)}/simulate", %{"scenario" => scenario})
 
   @spec me(t()) :: {:ok, map()} | {:error, ArrivaMail.Error.t()}
   def me(client), do: request(client, :get, "/v1/me")
@@ -142,15 +167,52 @@ defmodule ArrivaMail do
   defp maybe_put(map, _key, nil), do: map
   defp maybe_put(map, key, value), do: Map.put(map, key, value)
 
+  # One path segment, escaped.
+  defp enc(segment), do: URI.encode(to_string(segment), &URI.char_unreserved?/1)
+
+  # Refuse to send a key over plain http, except to this machine.
+  defp secure_base(base_url) do
+    uri = URI.parse(base_url)
+    local = uri.host in ["localhost", "127.0.0.1", "::1"]
+
+    if is_binary(uri.host) and (uri.scheme == "https" or (uri.scheme == "http" and local)) do
+      :ok
+    else
+      {:error,
+       %ArrivaMail.Error{
+         status: 0,
+         code: "insecure_base_url",
+         message:
+           "base_url must use https (plain http is accepted only for localhost), so an API key is never sent unencrypted.",
+         next_action: "Use https://api.arrivamail.com."
+       }}
+    end
+  end
+
   defp request(client, method, path, body \\ nil, opts \\ []) do
-    with :ok <- ensure_json() do
+    with :ok <- ensure_json(), :ok <- secure_base(client.base_url) do
       url = String.to_charlist(client.base_url <> path)
       headers = auth_headers(client, Keyword.get(opts, :auth, true))
-      http_opts = [timeout: client.timeout, connect_timeout: min(client.timeout, 15_000)]
+      # The API never redirects; :httpc would copy the Authorization header
+      # to the new host, so redirects are off and a 3xx is an error.
+      http_opts = [
+        timeout: client.timeout,
+        connect_timeout: min(client.timeout, 15_000),
+        autoredirect: false,
+        ssl: [
+          verify: :verify_peer,
+          cacerts: :public_key.cacerts_get(),
+          depth: 4,
+          customize_hostname_check: [match_fun: :public_key.pkix_verify_hostname_match_fun(:https)]
+        ]
+      ]
 
       req =
         case method do
           :get ->
+            {url, headers}
+
+          :delete ->
             {url, headers}
 
           _ ->
@@ -162,7 +224,7 @@ defmodule ArrivaMail do
         {:ok, {{_v, status, _phrase}, _resp_headers, resp_body}} ->
           decoded = decode_body(resp_body)
 
-          if status >= 400 do
+          if status < 200 or status >= 300 do
             err = decoded["error"] || %{}
             {:error,
              %ArrivaMail.Error{
@@ -187,9 +249,12 @@ defmodule ArrivaMail do
   end
 
   defp auth_headers(client, true) when is_binary(client.api_key),
-    do: [{~c"authorization", String.to_charlist("Bearer " <> client.api_key)}]
+    do: [
+      {~c"user-agent", ~c"arrivamail-elixir/0.2.0"},
+      {~c"authorization", String.to_charlist("Bearer " <> client.api_key)}
+    ]
 
-  defp auth_headers(_client, _), do: []
+  defp auth_headers(_client, _), do: [{~c"user-agent", ~c"arrivamail-elixir/0.2.0"}]
 
   defp decode_body(""), do: %{}
   defp decode_body(body) when is_binary(body) do
@@ -202,6 +267,9 @@ defmodule ArrivaMail do
   end
 
   defp ensure_json do
+    # Idempotent: a script without this app in its supervision tree still works.
+    {:ok, _} = Application.ensure_all_started([:inets, :ssl])
+
     if Code.ensure_loaded?(:json) and function_exported?(:json, :encode, 1) do
       :ok
     else

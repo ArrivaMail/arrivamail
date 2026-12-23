@@ -10,6 +10,8 @@
 // throw ArrivaMailError carrying the server's typed error shape:
 // { error: { code, message, next_action, request_id } }.
 
+export const VERSION = "0.2.0";
+
 export class ArrivaMailError extends Error {
   constructor({ status = 0, code = "network_error", message, nextAction = null, requestId = null, details = undefined } = {}) {
     super(message ?? code);
@@ -35,13 +37,34 @@ const qs = (params) => {
   return s ? `?${s}` : "";
 };
 
+/** Refuse to send a key over plain http, except to this machine. */
+function assertSecureBase(baseUrl) {
+  let u;
+  try { u = new URL(baseUrl); } catch { u = null; }
+  const local = u && ["localhost", "127.0.0.1", "[::1]"].includes(u.hostname);
+  if (!u || !(u.protocol === "https:" || (u.protocol === "http:" && local))) {
+    throw new ArrivaMailError({ code: "insecure_base_url", message: "ArrivaMail: baseUrl must use https (plain http is accepted only for localhost), so an API key is never sent unencrypted.", nextAction: "Use https://api.arrivamail.com." });
+  }
+}
+
 export class ArrivaMail {
   /**
-   * @param {{ apiKey: string, baseUrl?: string, fetchFn?: typeof fetch }} opts
+   * @param {{ apiKey: string, baseUrl?: string, fetchFn?: typeof fetch, timeoutMs?: number }} opts
    * baseUrl is the API host root (paths already include /v1); default
    * https://api.arrivamail.com — override with ARRIVAMAIL_BASE_URL locally.
    */
-  constructor({ apiKey, baseUrl, fetchFn } = {}) {
+  // Per inbox created by this client: the instant after which mail is new.
+  // It starts at the inbox's creation and moves to each message a wait
+  // returns, so a code that lands before the wait begins is never missed
+  // and a code already returned is never returned twice.
+  #marks;
+  #mark(inboxId, at) {
+    if (!inboxId || !at) return;
+    if (this.#marks.size >= 10_000) this.#marks.clear();
+    this.#marks.set(inboxId, at);
+  }
+
+  constructor({ apiKey, baseUrl, fetchFn, timeoutMs = 140_000 } = {}) {
     // Zero-config (onboarding lane): the ONLY required input is the key,
     // taken from the argument or ARRIVAMAIL_API_KEY; the base URL
     // defaults to the production host (ARRIVAMAIL_BASE_URL overrides
@@ -52,25 +75,34 @@ export class ArrivaMail {
     if (!apiKey) throw new ArrivaMailError({ code: "missing_api_key", message: "ArrivaMail: apiKey is required (an ak_live_… / ak_test_… key, an inbox token, or the bootstrap secret).", nextAction: "Pass { apiKey } to the constructor or set ARRIVAMAIL_API_KEY." });
     this.apiKey = apiKey;
     this.baseUrl = String(baseUrl).replace(/\/+$/, "");
+    assertSecureBase(this.baseUrl);
+    // Longer than the server's 120 s wait hold, so a wait is never cut short.
+    this.timeoutMs = timeoutMs;
+    this.#marks = new Map();
     this.fetchFn = fetchFn ?? ((...args) => globalThis.fetch(...args));
   }
 
   async #request(method, path, body, opts = {}) {
-    let res;
+    let res, text;
     try {
       res = await this.fetchFn(`${this.baseUrl}${path}`, {
         method,
+        // Never follow a redirect: the API does not issue any, and
+        // following one could carry the key to another host.
+        redirect: "manual",
+        signal: AbortSignal.timeout(this.timeoutMs),
         headers: {
+          "user-agent": `arrivamail-node/${VERSION}`,
           ...(opts.noAuth ? {} : { authorization: `Bearer ${opts.apiKey ?? this.apiKey}` }),
           ...(body !== undefined ? { "content-type": "application/json" } : {}),
           ...(opts.idempotencyKey ? { "idempotency-key": opts.idempotencyKey } : {}),
         },
         ...(body !== undefined ? { body: JSON.stringify(body) } : {}),
       });
+      text = await res.text();
     } catch (e) {
       throw new ArrivaMailError({ code: "network_error", message: `ArrivaMail: request to ${path} failed: ${e?.message ?? e}`, nextAction: "Check baseUrl / network and retry." });
     }
-    const text = await res.text();
     let data = null;
     try { data = text ? JSON.parse(text) : null; } catch { data = null; }
     if (!res.ok) {
@@ -109,7 +141,11 @@ export class ArrivaMail {
 
   // ---- inboxes -------------------------------------------------------------
   /** POST /v1/inboxes → { id, address, inbox_token, expires_at, … } */
-  createInbox(opts = {}, callOpts = {}) { return this.#request("POST", "/v1/inboxes", opts, callOpts); }
+  async createInbox(opts = {}, callOpts = {}) {
+    const inbox = await this.#request("POST", "/v1/inboxes", opts, callOpts);
+    this.#mark(inbox?.id, inbox?.created_at);
+    return inbox;
+  }
   /** GET /v1/inboxes → { data: [inbox…], next_cursor } */
   listInboxes() { return this.#request("GET", "/v1/inboxes"); }
   /** GET /v1/inboxes/{id} */
@@ -142,7 +178,7 @@ export class ArrivaMail {
   async waitFor({ inboxId, for: want = "message", timeout = 60, fromContains, subjectContains, since } = {}) {
     if (!inboxId) throw new ArrivaMailError({ code: "validation_failed", message: "waitFor: inboxId is required.", nextAction: "Pass the id returned by createInbox()." });
     const deadline = Date.now() + Math.max(1, timeout) * 1000;
-    let cursor = since ?? undefined;
+    let cursor = since ?? this.#marks.get(inboxId);
     let last = null;
     for (;;) {
       const remainingS = Math.max(1, Math.ceil((deadline - Date.now()) / 1000));
@@ -151,7 +187,10 @@ export class ArrivaMail {
         for: want, timeout: holdS, since: cursor,
         from_contains: fromContains, subject_contains: subjectContains,
       })}`);
-      if (result?.status === "matched") return result;
+      if (result?.status === "matched") {
+        if (this.#marks.has(inboxId)) this.#mark(inboxId, result.message?.received_at);
+        return result;
+      }
       last = result;
       if (result?.cursor) cursor = result.cursor;
       if (Date.now() >= deadline) return last ?? { status: "timeout", waited_ms: timeout * 1000, for: want, cursor: cursor ?? null };

@@ -2,7 +2,7 @@
   "bin": {
     "arrivamail-mcp-local": "index.mjs"
   },
-  "description": "Local stdio MCP proxy for ArrivaMail — bridges stdio MCP clients (Claude Code, Cursor, …) to the ArrivaMail streamable-HTTP MCP endpoint. Zero dependencies.",
+  "description": "ArrivaMail: Unlimited email addresses. Send unlimited emails. No daily limit. No monthly ceiling. Free sign-up. Connects MCP apps such as Claude Code and Cursor to ArrivaMail.",
   "engines": {
     "node": ">=18"
   },
@@ -17,7 +17,9 @@
     "model-context-protocol",
     "email",
     "arrivamail",
-    "ai-agents"
+    "ai-agents",
+    "send-email",
+    "unlimited-email"
   ],
   "license": "MIT",
   "name": "arrivamail-mcp-local",
@@ -30,7 +32,7 @@
     "check": "node --check index.mjs"
   },
   "type": "module",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "bugs": {
     "email": "support@arrivamail.com"
   },

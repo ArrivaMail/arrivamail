@@ -2,7 +2,7 @@
   "dependencies": {
     "arrivamail": "^0.2.0"
   },
-  "description": "ArrivaMail for NestJS — a DynamicModule wrapping the arrivamail Node client: inject ArrivaMailService (or the client itself) anywhere.",
+  "description": "ArrivaMail: Unlimited email addresses. Send unlimited emails. No daily limit. No monthly ceiling. Free sign-up. A NestJS module for sending and receiving email.",
   "devDependencies": {
     "@nestjs/common": "^10.0.0",
     "reflect-metadata": "^0.2.0",
@@ -22,7 +22,7 @@
   },
   "type": "commonjs",
   "types": "dist/index.d.ts",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "files": [
     "dist",
     "README.md",
@@ -45,7 +45,9 @@
     "verification",
     "inbox",
     "mcp",
-    "email-api"
+    "email-api",
+    "send-email",
+    "unlimited-email"
   ],
   "publishConfig": {
     "access": "public"

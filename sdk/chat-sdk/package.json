@@ -1,7 +1,7 @@
 {
   "name": "arrivamail-chat-sdk",
-  "version": "0.2.0",
-  "description": "ArrivaMail adapter for the Vercel Chat SDK (chat) — email as a chat platform: inbound mail becomes chat messages, replies go back out as email.",
+  "version": "0.2.1",
+  "description": "ArrivaMail: Unlimited email addresses. Send unlimited emails. No daily limit. No monthly ceiling. Free sign-up. Email as a chat platform for the Vercel Chat SDK.",
   "license": "MIT",
   "type": "module",
   "main": "dist/index.js",
@@ -17,7 +17,8 @@
   },
   "devDependencies": {
     "chat": "^4.0.0",
-    "typescript": "^5.4.0"
+    "typescript": "^5.4.0",
+    "@types/node": "^22.0.0"
   },
   "files": [
     "dist",
@@ -41,7 +42,9 @@
     "verification",
     "inbox",
     "mcp",
-    "email-api"
+    "email-api",
+    "send-email",
+    "unlimited-email"
   ],
   "publishConfig": {
     "access": "public"

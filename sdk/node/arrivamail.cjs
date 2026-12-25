@@ -23,7 +23,7 @@ __export(arrivamail_exports, {
   default: () => arrivamail_default
 });
 module.exports = __toCommonJS(arrivamail_exports);
-const VERSION = "0.2.0";
+const VERSION = "0.2.1";
 class ArrivaMailError extends Error {
   constructor({ status = 0, code = "network_error", message, nextAction = null, requestId = null, details = void 0 } = {}) {
     super(message ?? code);

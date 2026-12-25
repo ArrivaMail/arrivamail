@@ -34,8 +34,8 @@ cost_usd, billed }` with the code or link **already extracted** — typed,
 confidence-scored, raw message linked for audit.
 **$0.01 only when the job completes.** A timeout is not a failed job and
 is never charged; re-run or check `GET /v1/jobs/{id}` for state, and
-`GET /v1/usage/jobs` for the per-job cost rollup. MCP has no job tool by
-design (the 18-tool cap) — over MCP, compose the same job from
+`GET /v1/usage/jobs` for the per-job cost rollup. The verification job endpoint itself is REST-only by
+design — over MCP, compose the same job from
 `wait_for_code` below.
 
 ## Job 2 — wait for a code (the primitive under the job)
@@ -127,5 +127,5 @@ sandbox, do not improvise it live — report it.
 - Errors are typed: `{ error: { code, message, next_action,
   request_id } }` — follow `next_action`.
 - The capability manifest (`GET /.well-known/capabilities.json`) is the
-  product: routes, the 18 MCP tool names, limits, rate card. If this
+  product: routes, the 25 MCP tool names, limits, rate card. If this
   skill and the manifest disagree, the manifest is right.

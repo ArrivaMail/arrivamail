@@ -4,13 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "arrivamail"
-version = "0.2.0"
-description = "ArrivaMail Python client — email for AI agents: provision an inbox in one call, block on wait_for_code for the extracted verification code, send and reply. Standard library only."
+version = "0.2.1"
+description = "ArrivaMail: Unlimited email addresses. Send unlimited emails. No daily limit. No monthly ceiling. Free sign-up. Email for AI agents, in Python."
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }
-authors = [{ name = "ArrivaMail" }]
-keywords = ["email", "ai-agents", "otp", "verification", "inbox", "mcp"]
+authors = [{ name = "ArrivaMail", email = "support@arrivamail.com" }]
+keywords = ["email", "ai-agents", "otp", "verification", "inbox", "mcp", "send-email", "unlimited-email"]
 classifiers = [
   "Development Status :: 4 - Beta",
   "Intended Audience :: Developers",

@@ -1,5 +1,5 @@
 {
-  "description": "Dependency-free Node client for ArrivaMail — receive-first email for AI agents.",
+  "description": "ArrivaMail: Unlimited email addresses. Send unlimited emails. No daily limit. No monthly ceiling. Free sign-up. Email for AI agents, in Node.js and TypeScript.",
   "engines": {
     "node": ">=18"
   },
@@ -37,7 +37,7 @@
   },
   "type": "module",
   "types": "./arrivamail.d.ts",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "files": [
     "arrivamail.*",
     "tools.*",
@@ -56,7 +56,9 @@
     "verification",
     "inbox",
     "mcp",
-    "email-api"
+    "email-api",
+    "send-email",
+    "unlimited-email"
   ],
   "publishConfig": {
     "access": "public"

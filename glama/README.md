@@ -69,7 +69,7 @@ other stdio MCP hosts:
 
 ## What you get
 
-The server's tool catalogue (18 tools: `create_inbox`, `wait_for_code`,
+The server's tool catalogue (25 tools: `create_inbox`, `wait_for_code`,
 `send_message`, …), scope-filtered by your credential: `tools/list` shows
 only the tools your key's scopes can use, and calling a hidden tool returns
 a typed `forbidden_scope` refusal naming the missing scopes.

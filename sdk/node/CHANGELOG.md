@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+- New package description. No code changes.
+
 ## 0.2.0
 
 First public release, after a full audit of every library.

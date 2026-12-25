@@ -2,7 +2,7 @@
   "dependencies": {
     "arrivamail": "^0.2.0"
   },
-  "description": "ArrivaMail for Better Auth — drop-in sendVerificationEmail / sendResetPassword handlers that deliver Better Auth's verification and password-reset mail through ArrivaMail (POST /v1/messages/send).",
+  "description": "ArrivaMail: Unlimited email addresses. Send unlimited emails. No daily limit. No monthly ceiling. Free sign-up. Sends verification and password reset emails for Better Auth.",
   "devDependencies": {
     "typescript": "^5.4.0"
   },
@@ -22,7 +22,7 @@
   },
   "type": "commonjs",
   "types": "dist/index.d.ts",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "files": [
     "dist",
     "README.md",
@@ -45,7 +45,9 @@
     "verification",
     "inbox",
     "mcp",
-    "email-api"
+    "email-api",
+    "send-email",
+    "unlimited-email"
   ],
   "publishConfig": {
     "access": "public"

@@ -5,7 +5,7 @@
   </picture>
 </p>
 
-<h2 align="center">ArrivaMail: Unlimited email addresses. Send unlimited emails. No daily limit. No monthly ceiling. Free sign up.</h2>
+<h2 align="center">ArrivaMail: Unlimited email addresses. Send unlimited emails. No daily limit. No monthly ceiling. Free sign-up.</h2>
 <p align="center">Email infrastructure for AI agents. An inbox that sends, receives, and waits for the code or the reply.</p>
 
 <p align="center">
@@ -25,7 +25,7 @@ Every business hits the same wall: the daily cap, the "you have reached a limit"
 
 - **Unlimited email addresses** on every plan, including the free ones.
 - **No daily limit. No monthly ceiling.** Every send is accepted and queued; none is refused for volume.
-- **$0.20 per 1,000 emails** above your plan's included volume.
+- **Extra emails are billed per email** above your plan's included volume, from $0.72 per 1,000 down to $0.34 on the 200,000 plan.
 - New accounts deliver at up to 1 email per second for their first 7 days, a first send to a new recipient waits for your human sponsor's approval, and our acceptable-use rules always apply.
 
 ## Start in one call
@@ -40,11 +40,26 @@ It returns an API key, a ready inbox, and a `claim_url` the agent hands to its h
 
 **MCP:** point any MCP client at `https://api.arrivamail.com/mcp`.
 
-## Install the skills
+## Teach your AI coding tool
 
-    npx skills add ArrivaMail/arrivamail                                # both skills
-    npx skills add ArrivaMail/arrivamail --skill arrivamail             # cold start only
-    npx skills add ArrivaMail/arrivamail --skill arrivamail-inbox-jobs  # the job patterns
+Works with Claude Code, Cursor, Codex and other AI coding tools:
+
+```bash
+npx skills add ArrivaMail/arrivamail
+```
+
+Prefer one instruction file? [Paste this into AGENTS.md or CLAUDE.md](https://arrivamail.com/docs/ai-coding-tools).
+
+## Start from a working project
+
+| Starter | What it does |
+|---|---|
+| [Next.js](starters/nextjs) | A sign-up form that sends a welcome email |
+| [Python](starters/python) | A FastAPI app that sends a welcome email and reads the inbox |
+| [Go](starters/go) | The same with the standard library only |
+| [AI agent](starters/agent-inbox) | An agent that answers its own email with Claude |
+
+**Testing email in your app?** [arrivamail-test](https://github.com/ArrivaMail/arrivamail-test) is a free tool that gives every test a real inbox and reads the sign-up code. It works with Playwright, Cypress, Vitest, Jest and pytest.
 
 ## Products and offerings
 
@@ -65,7 +80,7 @@ It returns an API key, a ready inbox, and a `claim_url` the agent hands to its h
 - **Test mode** — free and unmetered on every plan.
 
 ### Platform
-- **Hosted MCP server** — 18 tools: create, list, get and delete inboxes; list, get, search and thread messages; wait for a message or a code; send, reply and schedule; delivery status; simulate inbound; usage and limits; attachment extraction; recipient proposals.
+- **Hosted MCP server** — 25 tools: create, list, get and delete inboxes; list, get, search and thread messages; wait for a message or a code; send, reply and schedule; delivery status; usage and limits; attachment extraction; recipient proposals; automations; the event feed; and switching from another provider.
 - **REST API** with cursor pagination and one error shape.
 - **Signed webhooks** — HMAC-SHA256 signatures, retries, replay and a dead-letter queue.
 - **Automations** — event-triggered, versioned JSON workflows (conditions, delays, wait-for-event, send).
@@ -83,24 +98,17 @@ Quickstarts for 25 stacks: Next.js, Nuxt, SvelteKit, Remix, Astro, Express, Verc
 
 **[See plans and upgrade →](https://arrivamail.com/pricing.html)** Starting is free: no card and no human needed.
 
-| Plan | Price | Includes |
-|---|---|---|
-| **Sandbox** | $0 | Unlimited inboxes, no daily send limit, receive 50,000/month fair-use (past it, inbound is held — never refused or dropped — and released in full on claim), extraction, 7-day retention. No card, no human to start. |
-| **Free** (claimed) | $0 | Unlimited inboxes, 1 bring-your-own domain, 1,000 emails/month, receive 10,000/month fair-use (held, never dropped, past it), 100 verification jobs/month, 30-day retention. |
-| **Agent** | $12/mo | Unlimited inboxes, **50,000 emails/month included**, approval queue, test mode, 1-year retention. |
-| **Fleet** | $99/mo | Unlimited inboxes, **100,000 emails/month included**, pods, audit export, per-job metering. |
+| Plan | Price | Emails included each month | Extra emails, per 1,000 |
+|---|---|---|---|
+| **Sandbox** (no sign-up) | $0 | No daily send limit; receives up to 50,000, and more is held, never dropped | — |
+| **Free** | $0 | 3,000 | $0.72 |
+| **50,000** | $16/month | 50,000 | $0.72 |
+| **100,000** | $28/month | 100,000 | $0.72 |
+| **200,000** | $69/month | 200,000 | $0.34 |
 
-Usage beyond the included volume is the same on every plan:
+Every plan has unlimited email addresses at no extra cost. Sent and received emails share one total. Paid plans start with 5 days free.
 
-| Item | Price |
-|---|---|
-| Emails sent | $0.20 per 1,000 |
-| Emails received | $0.25 per 1,000 |
-| Completed verification job | $0.01 |
-| Completed reply job | $0.02 |
-| Completed automation run | $0.001 |
-
-Timeouts, refusals and failed runs are never charged.
+A completed verification job costs $0.01. Timeouts and refusals are never charged.
 
 ## Acceptable use
 

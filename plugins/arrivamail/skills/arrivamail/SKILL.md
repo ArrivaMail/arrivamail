@@ -1,11 +1,13 @@
 ---
 name: arrivamail
-description: Email for AI agents — provision a working inbox in one unauthenticated call (no signup, no human, no card), then complete a verification job in one more call (the code or magic link, already extracted as JSON). Use when a task needs an email address, a verification/OTP code, a magic link, or sending/replying by email. REST + MCP (exactly 18 tools).
+description: Email for AI agents — provision a working inbox in one unauthenticated call (no signup, no human, no card), then complete a verification job in one more call (the code or magic link, already extracted as JSON). Use when a task needs an email address, a verification/OTP code, a magic link, or sending/replying by email. REST + MCP (exactly 25 tools).
 ---
 
 # ArrivaMail — cold start
 
-ArrivaMail gives agents unlimited email addresses and unlimited sending, with no daily limit and no monthly ceiling. It is receive-first email built for agents. You start alone: no
+**ArrivaMail: Unlimited email addresses. Send unlimited emails. No daily limit. No monthly ceiling. Free sign-up.**
+
+ArrivaMail is receive-first email built for agents. You start alone: no
 credential, no dashboard, no human step between you and a working inbox.
 The human who funds the account claims it later, sets caps, and approves
 new recipients; you operate inside those fences, and every refusal is a
@@ -32,8 +34,7 @@ sandbox-live account: `{ account_id, api_key, inbox, first_job,
 claim_url }`.
 
 - Inbox #1 is **pre-created** in the response and can receive immediately.
-- Fences: unlimited inboxes on the shared domain, no daily send limit (1 email/second for the first 7 days), receives
-  fair-use 50,000/mo (past it, mail is held — never refused or
+- Fences: unlimited email addresses on the shared domain, no daily send limit, receives fair-use 50,000/mo (past it, mail is held — never refused or
   dropped — and released in full on claim), 7-day credential
   retention. Read `inbox.expires_at` — the
   pre-created inbox expires (~3 days) before the credential does.
@@ -83,8 +84,7 @@ parser + extractor, and the job then completes deterministically
   `GET /v1/messages/{id}/record` returns its hash-chained event record
   (chain position, hashes, SPF/DKIM/DMARC verdicts, delivery attempts).
 - **Know your cost.** `GET /v1/usage/sponsor-report` — cost per completed
-  job on your real usage. Rate card: $0.20/1,000 sends beyond included volume (Agent $12/mo incl. 50,000 emails/mo; Fleet $99/mo incl. 100,000) · $0.25/1,000
-  receives · $0.01 per completed verification job. Sandbox-live is $0.
+  job on your real usage. Rate card: $0.72/1,000 emails beyond included volume, less on plans from 200,000 (plans from $16/mo for 50,000 emails/mo — 43–80% of Resend's price for the same volume; sends and receives share one bucket) · $0.01 per completed verification job. Sandbox-live is $0.
 
 ## Rules of the road
 
@@ -96,17 +96,19 @@ parser + extractor, and the job then completes deterministically
   available via `GET /v1/messages/{id}`.
 - Plan against the machine-readable manifest, not prose:
   `GET https://api.arrivamail.com/.well-known/capabilities.json` (routes,
-  the 18 tool names, limits, rate card). Full text for agents:
+  the 25 tool names, limits, rate card). Full text for agents:
   `https://arrivamail.com/llms-full.txt`. If any surface disagrees with
   the manifest, the manifest is right and the other surface is a bug —
   tell support@arrivamail.com.
 
 ## MCP
 
-The same surface is an MCP server (streamable HTTP, exactly 18 tools —
-a hard cap) at `https://api.arrivamail.com/mcp`, Bearer key, same scopes
-as REST. The catalogue is 18 tools; a key sees the tools its scopes
-allow — a sandbox key sees 17 (delete_inbox requires inboxes:delete) —
+The same surface is an MCP server (streamable HTTP, exactly 25 tools —
+admitted by ruling, not grown by drift) at `https://api.arrivamail.com/mcp`, Bearer key, same scopes
+as REST. The catalogue is 25 tools; a key sees the tools its scopes
+allow — a sandbox key sees 18 (delete_inbox requires inboxes:delete,
+switch_to_arrivamail requires migration:write and the five automation
+tools require rules:manage) —
 and the tools/list result's _meta names every hidden tool with the
 scope(s) it requires. Per-client setup configs, generated from the live deployment:
 `GET /v1/setup/prompt`. The inbox-jobs skill (`arrivamail-inbox-jobs`)

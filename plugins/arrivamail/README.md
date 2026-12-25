@@ -1,7 +1,7 @@
 # ArrivaMail plugin for Claude Code
 
 Email for AI agents, packaged as a Claude Code plugin: two skills plus the
-ArrivaMail remote MCP server (streamable HTTP, exactly 18 tools — a hard
+ArrivaMail remote MCP server (streamable HTTP, exactly 25 tools — a hard
 cap, not a waypoint).
 
 - **Skill `arrivamail`** — the cold start: one unauthenticated call
@@ -24,9 +24,7 @@ Install from the marketplace in this repository:
 /plugin install arrivamail@arrivamail-marketplace
 ```
 
-Pricing an agent can quote to its human: $0.20/1,000 sends beyond
-included volume · $0.25/1,000 receives · $0.01 per completed verification
-job · timeouts never charged.
+Pricing an agent can quote to its human: plans at 43–80% of Resend's prices (Free $0/3,000 emails; $16/50,000; $28/100,000; $69/200,000), $0.72/1,000 emails beyond included volume on the 50,000/100,000 plans, $0.34 on the 200,000 plan (sends + receives in one bucket, billed per email) · $0.01 per completed verification job · timeouts never charged.
 Every claim here is verifiable against the public capability manifest at
 https://api.arrivamail.com/.well-known/capabilities.json — routes, tool
 names, limits and the rate card, generated from the product's own

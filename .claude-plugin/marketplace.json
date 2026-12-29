@@ -1,7 +1,7 @@
 {
   "metadata": {
     "description": "ArrivaMail plugins — email for AI agents: an inbox in 1 call, the verification code in 1 blocking call. Unlimited email addresses. Send unlimited emails. No daily limit. No monthly ceiling. Free sign-up.",
-    "version": "0.2.0"
+    "version": "0.3.0"
   },
   "name": "arrivamail-marketplace",
   "owner": {
@@ -13,7 +13,7 @@
         "name": "ArrivaMail"
       },
       "category": "productivity",
-      "description": "Email for Claude: create addresses, wait for sign-up codes, read, search, send, reply and schedule. Unlimited email addresses. Send unlimited emails. No daily limit. No monthly ceiling. Free sign-up.",
+      "description": "Email for Claude: create addresses, wait for sign-up codes, read, search, send, reply and schedule, and run broadcasts. Unlimited email addresses. Send unlimited emails. No daily limit. No monthly ceiling. Free sign-up.",
       "homepage": "https://arrivamail.com",
       "keywords": [
         "email",
@@ -31,7 +31,7 @@
         "agents",
         "mcp"
       ],
-      "version": "0.2.0"
+      "version": "0.3.0"
     }
   ]
 }

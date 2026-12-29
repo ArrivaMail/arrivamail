@@ -1,1 +1,22 @@
-{"author":{"name":"ArrivaMail"},"description":"Email for AI agents: provision an inbox in 1 call; wait_for_code returns the extracted verification code. MCP server (25 tools, hard-capped) + agent skills. Unlimited email addresses. Send unlimited emails. No daily limit. No monthly ceiling. Free sign-up.","homepage":"https://arrivamail.com","keywords":["email","mcp","ai-agents","otp","verification","inbox"],"license":"MIT","mcpServers":"./.mcp.json","name":"arrivamail","skills":"./skills/","version":"0.1.0"}
+{
+  "name": "arrivamail",
+  "displayName": "ArrivaMail",
+  "version": "0.2.0",
+  "description": "Email for Claude: create addresses, wait for sign-up codes, read, search, send, reply and schedule. Unlimited email addresses. Send unlimited emails. No daily limit. No monthly ceiling. Free sign-up.",
+  "author": {
+    "name": "ArrivaMail",
+    "email": "support@arrivamail.com",
+    "url": "https://arrivamail.com"
+  },
+  "homepage": "https://arrivamail.com",
+  "repository": "https://github.com/ArrivaMail/arrivamail",
+  "license": "MIT",
+  "keywords": [
+    "email",
+    "ai-agents",
+    "verification",
+    "inbox",
+    "otp",
+    "send-email"
+  ]
+}

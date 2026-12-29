@@ -1,8 +1,8 @@
 {
   "name": "arrivamail",
   "displayName": "ArrivaMail",
-  "version": "0.2.0",
-  "description": "Email for Claude: create addresses, wait for sign-up codes, read, search, send, reply and schedule. Unlimited email addresses. Send unlimited emails. No daily limit. No monthly ceiling. Free sign-up.",
+  "version": "0.3.0",
+  "description": "Email for Claude: create addresses, wait for sign-up codes, read, search, send, reply and schedule, and run broadcasts. Unlimited email addresses. Send unlimited emails. No daily limit. No monthly ceiling. Free sign-up.",
   "author": {
     "name": "ArrivaMail",
     "email": "support@arrivamail.com",

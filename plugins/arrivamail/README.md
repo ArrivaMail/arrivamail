@@ -1,31 +1,46 @@
-# ArrivaMail plugin for Claude Code
+# ArrivaMail
 
-Email for AI agents, packaged as a Claude Code plugin: two skills plus the
-ArrivaMail remote MCP server (streamable HTTP, exactly 25 tools — a hard
-cap, not a waypoint).
+**ArrivaMail: Unlimited email addresses. Send unlimited emails. No daily limit. No monthly ceiling. Free sign-up.**
 
-- **Skill `arrivamail`** — the cold start: one unauthenticated call
-  (`POST /v1/sandbox/provision` with body `{ "source": "client_plugins" }`
-  — the attribution tag that credits this channel) mints a fenced sandbox account with a
-  pre-created inbox; one more call completes a verification job and
-  returns the code or magic link already extracted as JSON.
-- **Skill `arrivamail-inbox-jobs`** — the job patterns: wait for a code,
-  wait for a reply, read server-side extraction (invoices, tracking,
-  calendar invites) instead of parsing raw email, and prove delivery
-  with the hash-chained Arrival Record.
-- **MCP server** — `https://api.arrivamail.com/mcp`, Bearer API key (edit
-  the placeholder in `.mcp.json`, or provision a sandbox key first with
-  the call above — no human, no card).
+Give Claude real email addresses. Ask it to create an address, wait for a sign-up code, read and search mail, send, reply and schedule.
 
-Install from the marketplace in this repository:
+## What is inside
+
+- **The ArrivaMail connector**, `https://api.arrivamail.com/mcp/connect`, with 23 tools for inboxes, messages, waiting, sending, attachments, automations and usage.
+- **Skill `arrivamail`**: find or make an address, read, search, send and reply.
+- **Skill `arrivamail-inbox-jobs`**: wait for a verification code, a sign-in link or a reply.
+
+## Connect
+
+You sign in with your email on arrivamail.com and approve what Claude may do. There is no key to paste. New here? The same step opens a free account, with no card.
+
+## What it sends, and where
+
+The plugin runs no code on your computer. The connector sends your requests to ArrivaMail at `api.arrivamail.com` and nowhere else. Sending an email delivers it to the recipients you name. ArrivaMail does not train models on your messages.
+
+## Install in Claude Code
 
 ```
-/plugin marketplace add ArrivaMail/arrivamail
-/plugin install arrivamail@arrivamail-marketplace
+/plugin install arrivamail --marketplace ArrivaMail/arrivamail
 ```
 
-Pricing an agent can quote to its human: plans at 43–80% of Resend's prices (Free $0/3,000 emails; $16/50,000; $28/100,000; $69/200,000), $0.72/1,000 emails beyond included volume on the 50,000/100,000 plans, $0.34 on the 200,000 plan (sends + receives in one bucket, billed per email) · $0.01 per completed verification job · timeouts never charged.
-Every claim here is verifiable against the public capability manifest at
-https://api.arrivamail.com/.well-known/capabilities.json — routes, tool
-names, limits and the rate card, generated from the product's own
-registry.
+## Try it
+
+- Create an ArrivaMail address for newsletters and tell me what it is.
+- Wait for the verification code in my Sign-ups inbox.
+- Find the invoice I received this week and give me the total.
+
+## Prices
+
+| Plan | Price a month | Emails included |
+|---|---|---|
+| Free | $0 | 3,000 |
+| 50,000 | $16 | 50,000 |
+| 100,000 | $28 | 100,000 |
+| 200,000 | $69 | 200,000 |
+
+More email costs $0.72 per 1,000 on the 50,000 and 100,000 plans and $0.34 on the 200,000 plan. Sent and received mail count together. Every paid plan starts with 5 days free. See [pricing](https://arrivamail.com/pricing).
+
+## Help
+
+[Guide](https://api.arrivamail.com/docs/claude-and-chatgpt), [privacy policy](https://arrivamail.com/privacy), [terms](https://arrivamail.com/terms), support@arrivamail.com. License: MIT.

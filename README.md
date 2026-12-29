@@ -42,6 +42,8 @@ It returns an API key, a ready inbox, and a `claim_url` the agent hands to its h
 
 ## Teach your AI coding tool
 
+**Claude and ChatGPT.** Add `https://api.arrivamail.com/mcp/connect` as a custom connector and sign in with your email. No key to paste. [Guide](https://api.arrivamail.com/docs/claude-and-chatgpt).
+
 Works with Claude Code, Cursor, Codex and other AI coding tools:
 
 ```bash

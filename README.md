@@ -26,7 +26,8 @@ Every business hits the same wall: the daily cap, the "you have reached a limit"
 - **Unlimited email addresses** on every plan, including the free ones.
 - **No daily limit. No monthly ceiling.** Every send is accepted and queued; none is refused for volume.
 - **Extra emails are billed per email** above your plan's included volume, from $0.72 per 1,000 down to $0.34 on the 200,000 plan.
-- New accounts deliver at up to 1 email per second for their first 7 days, a first send to a new recipient waits for your human sponsor's approval, and our acceptable-use rules always apply.
+- New accounts deliver at up to 1 email per second for their first 7 days, and our acceptable-use rules always apply.
+- **Email from your own verified domain goes straight out**, with no approval step, on every plan including Free. From our shared domain, the first email to a new person waits for your human sponsor's approval.
 
 ## Start in one call
 
@@ -84,7 +85,7 @@ Prefer one instruction file? [Paste this into AGENTS.md or CLAUDE.md](https://ar
 Included in every plan. [See Intelligent Analytics](https://arrivamail.com/email-analytics).
 
 ### Control and safety
-- **Human approval guardrails** — first send to a new recipient can require one human approval (remembered afterwards).
+- **Human approval guardrails** — from our shared domain, the first send to a new recipient waits for one human approval (remembered afterwards). Email from your own verified domain is not held unless you choose it.
 - **Allowlists, sending and spending caps** — per inbox and per account; pause an inbox or the whole account at any time.
 - **Audit log** — every send, approval and refusal is recorded.
 - **Typed errors** — every refusal says exactly what to do next, including the upgrade or claim path.
@@ -93,6 +94,8 @@ Included in every plan. [See Intelligent Analytics](https://arrivamail.com/email
 ### Platform
 - **Hosted MCP server** — 25 tools: create, list, get and delete inboxes; list, get, search and thread messages; wait for a message or a code; send, reply and schedule; delivery status; usage and limits; attachment extraction; recipient proposals; automations; the event feed; and switching from another provider.
 - **REST API** with cursor pagination and one error shape.
+- **SMTP** at `smtp.arrivamail.com`, ports 587 and 465, with your API key as the password. [Guide](https://arrivamail.com/docs/smtp).
+- **One-off email first** — password resets and receipts leave before your own campaign mail.
 - **Signed webhooks** — HMAC-SHA256 signatures, retries, replay and a dead-letter queue.
 - **Automations** — event-triggered, versioned JSON workflows (conditions, delays, wait-for-event, send).
 - **Smart Labels** — classify inbound mail with a model endpoint you bring.

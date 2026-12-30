@@ -1,9 +1,9 @@
 {
   "id": "arrivamail",
   "name": "ArrivaMail",
-  "version": "0.1.0",
-  "description": "Email for AI agents via MCP + skill: provision inboxes, wait_for_code, send and reply under guardrails.",
-  "skill": "./SKILL.md",
+  "version": "1.0.0",
+  "description": "Unlimited email addresses. Send unlimited emails. No daily limit. No monthly ceiling. Free sign-up. Email inboxes for agents through a skill and an MCP server.",
+  "skill": "./arrivamail/SKILL.md",
   "mcpServers": {
     "arrivamail": {
       "transport": "streamable-http",

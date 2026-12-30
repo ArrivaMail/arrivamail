@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.2
+
+- New guide: every feature, common tasks, and a section for AI agents. No code changes.
+
 ## 0.2.1
 
 - New package description. No code changes.

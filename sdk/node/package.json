@@ -1,5 +1,5 @@
 {
-  "description": "ArrivaMail: Unlimited email addresses. Send unlimited emails. No daily limit. No monthly ceiling. Free sign-up. Email for AI agents, in Node.js and TypeScript.",
+  "description": "ArrivaMail: Unlimited email addresses. Send unlimited emails. No daily limit. No monthly ceiling. Free sign-up. Node.js email API for AI agents and businesses.",
   "engines": {
     "node": ">=18"
   },
@@ -37,7 +37,7 @@
   },
   "type": "module",
   "types": "./arrivamail.d.ts",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "files": [
     "arrivamail.*",
     "tools.*",
@@ -51,14 +51,33 @@
   "author": "ArrivaMail <support@arrivamail.com>",
   "keywords": [
     "email",
+    "email-api",
+    "nodejs-email",
+    "send-email",
+    "receive-email",
+    "transactional-email",
+    "email-marketing",
+    "newsletter",
+    "bulk-email",
+    "unlimited-email",
+    "inbox",
     "ai-agents",
+    "agent-email",
+    "mcp",
+    "mcp-server",
+    "openai",
+    "claude",
+    "chatgpt",
+    "ai-sdk",
+    "nextjs",
+    "typescript",
+    "llm-tools",
     "otp",
     "verification",
-    "inbox",
-    "mcp",
-    "email-api",
-    "send-email",
-    "unlimited-email"
+    "email-analytics",
+    "resend-alternative",
+    "sendgrid-alternative",
+    "mailgun-alternative"
   ],
   "publishConfig": {
     "access": "public"

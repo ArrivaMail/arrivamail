@@ -1,7 +1,7 @@
 {
   "metadata": {
     "description": "ArrivaMail plugins — email for AI agents: addresses, sending, replies and broadcasts. Unlimited email addresses. Send unlimited emails. No daily limit. No monthly ceiling. Free sign-up.",
-    "version": "0.4.0"
+    "version": "0.4.1"
   },
   "name": "arrivamail-marketplace",
   "owner": {
@@ -29,7 +29,7 @@
         "agents",
         "mcp"
       ],
-      "version": "0.4.0"
+      "version": "0.4.1"
     }
   ]
 }

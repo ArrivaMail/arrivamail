@@ -74,6 +74,15 @@ Prefer one instruction file? [Paste this into AGENTS.md or CLAUDE.md](https://ar
 - **Attachment extraction** — pull structured data out of received documents and receipts.
 - **Search, threads and scheduling** — search messages, read whole threads, schedule sends.
 
+### Intelligent Analytics
+- **Clicks from real people**: machines that open every link in a big send are left out.
+- **Sales from each email**: report a sale with one request, and see what each email sold and how much came after a click.
+- **A/B tests**: try up to four versions. The winner goes to everyone else.
+- **Best time to send**: based on when your own readers open and click.
+- **Reasons for failure**: results for each mail provider, in plain words.
+
+Included in every plan. [See Intelligent Analytics](https://arrivamail.com/email-analytics).
+
 ### Control and safety
 - **Human approval guardrails** — first send to a new recipient can require one human approval (remembered afterwards).
 - **Allowlists, sending and spending caps** — per inbox and per account; pause an inbox or the whole account at any time.

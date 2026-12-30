@@ -4,19 +4,22 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "arrivamail"
-version = "0.2.1"
-description = "ArrivaMail: Unlimited email addresses. Send unlimited emails. No daily limit. No monthly ceiling. Free sign-up. Email for AI agents, in Python."
+version = "0.2.2"
+description = "ArrivaMail: Unlimited email addresses. Send unlimited emails. No daily limit. No monthly ceiling. Free sign-up. Python email API for AI agents and businesses: send, receive, newsletters, analytics and MCP."
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }
 authors = [{ name = "ArrivaMail", email = "support@arrivamail.com" }]
-keywords = ["email", "ai-agents", "otp", "verification", "inbox", "mcp", "send-email", "unlimited-email"]
+keywords = ["email", "email-api", "python-email", "send-email", "receive-email", "transactional-email", "email-marketing", "newsletter", "bulk-email", "unlimited-email", "inbox", "ai-agents", "agent-email", "mcp", "mcp-server", "openai", "claude", "chatgpt", "langchain", "langgraph", "llm-tools", "otp", "verification", "email-analytics", "resend-alternative", "sendgrid-alternative", "mailgun-alternative"]
 classifiers = [
   "Development Status :: 4 - Beta",
   "Intended Audience :: Developers",
   "License :: OSI Approved :: MIT License",
   "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
   "Topic :: Communications :: Email",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: Software Development :: Libraries :: Python Modules",
 ]
 
 [project.optional-dependencies]
@@ -24,6 +27,13 @@ langchain = ["langchain-core>=0.3"]
 
 [project.urls]
 Homepage = "https://arrivamail.com"
+Documentation = "https://arrivamail.com/docs"
+Pricing = "https://arrivamail.com/pricing"
+"Intelligent Analytics" = "https://arrivamail.com/email-analytics"
+"Claude and ChatGPT" = "https://api.arrivamail.com/docs/claude-and-chatgpt"
+"For AI agents (llms.txt)" = "https://api.arrivamail.com/llms.txt"
+"OpenAPI" = "https://api.arrivamail.com/openapi.json"
+Changelog = "https://github.com/ArrivaMail/arrivamail/blob/main/sdk/python/CHANGELOG.md"
 Repository = "https://github.com/ArrivaMail/arrivamail"
 
 [tool.setuptools]

@@ -4,13 +4,13 @@
 
 **ArrivaMail: Unlimited email addresses. Send unlimited emails. No daily limit. No monthly ceiling. Free sign-up.**
 
-Give Claude real email addresses. Ask it to create an address, wait for a sign-up code, read and search mail, send, reply and schedule.
+Give Claude real email addresses. Ask it to create an address, read and search mail, wait for a reply, send, reply and schedule.
 
 ## What is inside
 
-- **The ArrivaMail connector**, `https://api.arrivamail.com/mcp/connect`, with 54 tools for inboxes, messages, waiting, sending, attachments, domains, templates, contacts, broadcasts, automations, webhooks and logs.
+- **The ArrivaMail connector**, `https://api.arrivamail.com/mcp/connect`, with 53 tools for inboxes, messages, waiting, sending, attachments, domains, templates, contacts, broadcasts, automations, webhooks and logs.
 - **Skill `arrivamail`**: find or make an address, read, search, send and reply.
-- **Skill `arrivamail-inbox-jobs`**: wait for a verification code, a sign-in link or a reply.
+- **Skill `arrivamail-inbox-jobs`**: wait for a reply or another expected email, and follow one you sent.
 
 ## Connect
 
@@ -18,7 +18,7 @@ You sign in with your email on arrivamail.com and approve what Claude may do. Th
 
 ## What it sends, and where
 
-The plugin runs no code on your computer. The connector sends your requests to ArrivaMail at `api.arrivamail.com` and nowhere else. Sending an email delivers it to the recipients you name. ArrivaMail does not train models on your messages.
+The plugin runs no code on your computer. The connector sends your requests to ArrivaMail at `api.arrivamail.com` and nowhere else. Sending an email delivers it to the recipients you name. Login codes and sign-in links in your mail are hidden from Claude: open the message in ArrivaMail to read one. ArrivaMail does not train models on your messages.
 
 ## Install in Claude Code
 
@@ -29,7 +29,7 @@ The plugin runs no code on your computer. The connector sends your requests to A
 ## Try it
 
 - Create an ArrivaMail address for newsletters and tell me what it is.
-- Wait for the verification code in my Sign-ups inbox.
+- Tell me when a reply arrives in my Work inbox.
 - Find the invoice I received this week and give me the total.
 - Draft a broadcast to my Customers segment. Do not send it yet.
 - Add my domain and tell me which DNS records to publish.

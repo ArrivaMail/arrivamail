@@ -1,0 +1,18 @@
+{
+  "cloudEndpoint": "https://api.arrivamail.com/mcp",
+  "description": "ArrivaMail: Unlimited email addresses. Send unlimited emails. No daily limit. No monthly ceiling. Free sign-up.",
+  "homepage": "https://arrivamail.com",
+  "icon": "https://arrivamail.com/logo-512.png",
+  "identifier": "arrivamail",
+  "name": "ArrivaMail",
+  "version": "1.0.0",
+  "author": "ArrivaMail",
+  "authorUrl": "https://arrivamail.com",
+  "tags": [
+    "email",
+    "email-api",
+    "ai-agents",
+    "inbox",
+    "mcp"
+  ]
+}

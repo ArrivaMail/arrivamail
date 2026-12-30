@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.2
+
+- Works with NestJS 10, 11 and 12.
+
 ## 0.2.1
 
 - New package description. No code changes.

@@ -1,0 +1,15 @@
+{
+  "name": "arrivamail",
+  "version": "0.1.0",
+  "description": "Unlimited email addresses. Send unlimited emails. No daily limit. No monthly ceiling. Free sign-up. Email inboxes, sending and replies for AI agents.",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "arrivamail": {
+      "type": "http",
+      "url": "https://api.arrivamail.com/mcp/connect",
+      "oauth": {
+        "enabled": true
+      }
+    }
+  }
+}

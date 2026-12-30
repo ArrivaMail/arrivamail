@@ -1,5 +1,7 @@
 # ArrivaMail
 
+![ArrivaMail logo](assets/icon.png)
+
 **ArrivaMail: Unlimited email addresses. Send unlimited emails. No daily limit. No monthly ceiling. Free sign-up.**
 
 Give Claude real email addresses. Ask it to create an address, wait for a sign-up code, read and search mail, send, reply and schedule.

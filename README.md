@@ -114,7 +114,7 @@ A completed verification job costs $0.01. Timeouts and refusals are never charge
 
 ## Acceptable use
 
-Transactional and agent-workflow mail only. No cold outreach, bulk marketing or purchased lists; suppressions are honoured immediately; abuse is paused automatically. Full rules at [arrivamail.com](https://arrivamail.com).
+Transactional email, agent email, and marketing campaigns and newsletters to people who agreed to get them. No cold outreach and no purchased lists; suppressions are honoured immediately; abuse is paused automatically. Full rules at [arrivamail.com](https://arrivamail.com).
 
 ## Brand
 

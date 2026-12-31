@@ -12,6 +12,7 @@
   <a href="https://arrivamail.com">Website</a> ·
   <a href="https://api.arrivamail.com/llms.txt">Docs for agents (llms.txt)</a> ·
   <a href="https://api.arrivamail.com/llms-full.txt">Full reference</a> ·
+  <a href="https://discord.gg/hXQTRpB9hJ">Discord</a> ·
   <a href="mailto:support@arrivamail.com">support@arrivamail.com</a>
 </p>
 
@@ -131,6 +132,10 @@ A completed verification job costs $0.01. Timeouts and refusals are never charge
 ## Acceptable use
 
 Transactional email, agent email, and marketing campaigns and newsletters to people who agreed to get them. No cold outreach and no purchased lists; suppressions are honoured immediately; abuse is paused automatically. Full rules at [arrivamail.com](https://arrivamail.com).
+
+## Community
+
+The [ArrivaMail Discord](https://discord.gg/hXQTRpB9hJ) is where questions get answered — ask there and the team replies in the open, where the answer helps the next builder too. Show what you built and request features there as well. Bugs: [GitHub issues](https://github.com/ArrivaMail/arrivamail/issues). Account-specific help: support@arrivamail.com.
 
 ## Brand
 

@@ -1,7 +1,7 @@
 ---
 name: arrivamail
 description: Give your agent its own email address. Create inboxes, receive and search mail, wait for a reply or a confirmation email, send and reply. Unlimited email addresses. Send unlimited emails. No daily limit. No monthly ceiling. Free sign-up.
-version: 1.0.0
+version: 1.0.1
 metadata:
   openclaw:
     requires:
@@ -36,7 +36,7 @@ If `ARRIVAMAIL_API_KEY` is set, use it. If not, ask the person first, then open 
 curl -sX POST "https://api.arrivamail.com/v1/sandbox/provision?source=clawhub"
 ```
 
-The reply holds `api_key`, `inbox.id`, `inbox.address` and `claim_url`. Save the key where OpenClaw keeps secrets, not in a chat or a file in the project. Give the person the `claim_url` so they can keep the account; unclaimed accounts expire after 7 days. Open one account and reuse it, because one account holds any number of addresses.
+The reply holds `api_key`, `inbox.id`, `inbox.address` and `claim_url`. Save the key where OpenClaw keeps secrets, not in a chat or a file in the project. Give the person the `claim_url` so they can keep the account; unclaimed accounts expire after 7 days. Watch the earlier clock too: the pre-created inbox expires after about 3 days (`inbox.expires_at`), before the key does. Read it and plan around the earlier date. Open one account and reuse it, because one account holds any number of addresses.
 
 ## Create an address
 
@@ -62,6 +62,20 @@ curl -s "https://api.arrivamail.com/v1/inboxes/INBOX_ID/wait?for=message&timeout
 
 The call stays open until mail arrives, up to 120 seconds. Use `for=reply`, `for=code` or `for=link` for those. `{"status":"timeout","cursor":"..."}` is normal: call again with `&since=CURSOR`. Do not poll in a loop.
 
+A wait only matches mail that arrives **after** it starts. A code or reply already sitting in the inbox is not returned, so you never act on an old code. When you want mail that has already arrived, pass `since=` a past timestamp, or list the inbox first. Waits and reads are never held by the first-send approval below; only sends are.
+
+## Test without real mail
+
+A sandbox key can put a test email into an inbox it owns, through the real parser:
+
+```bash
+curl -sX POST "https://api.arrivamail.com/v1/sandbox/inboxes/INBOX_ID/simulate" \
+  -H "Authorization: Bearer $ARRIVAMAIL_API_KEY" -H "Content-Type: application/json" \
+  -d '{"scenario":"code"}'
+```
+
+Start the wait first. It returns the test code, `042069` when the scenario does not set one. Scenarios: `code`, `link`, `reply`, `invoice`, `calendar`, `tracking`, `custom`.
+
 ## Send and reply
 
 ```bash
@@ -84,6 +98,6 @@ curl -sX POST https://api.arrivamail.com/v1/messages/MESSAGE_ID/reply \
 
 ## Cost
 
-Free includes 3,000 emails a month. Paid plans start at $16 a month for 50,000. Emails past a plan's amount cost $0.72 per 1,000. A completed wait-for-code job (`/v1/jobs/verification`) costs $0.01 after the first 100 a month. New accounts deliver up to one email a second for their first 7 days. Current prices: https://arrivamail.com/pricing
+Free includes 3,000 emails a month. Paid plans start at $16 a month for 50,000. Emails past a plan's amount cost $0.72 per 1,000. A completed wait-for-code job (`/v1/jobs/verification`) costs $0.01. On a claimed Free account the first 100 completed jobs a month are free; a sandbox account includes none. New accounts deliver up to one email a second for their first 7 days. Current prices: https://arrivamail.com/pricing
 
 More: https://arrivamail.com/docs · support@arrivamail.com

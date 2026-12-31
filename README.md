@@ -43,7 +43,11 @@ It returns an API key, a ready inbox, and a `claim_url` the agent hands to its h
 
 ## Teach your AI coding tool
 
-**Claude and ChatGPT.** Add `https://api.arrivamail.com/mcp/connect` as a custom connector and sign in with your email. No key to paste. [Guide](https://api.arrivamail.com/docs/claude-and-chatgpt).
+**Claude.** [Add ArrivaMail from Claude's directory](https://claude.ai/directory/connectors/arrivamail) and sign in with your email. No key to paste. Then ask: "Create an ArrivaMail address and tell me what it is."
+
+**ChatGPT.** Add `https://api.arrivamail.com/mcp/connect` as a custom connector and sign in with your email. [Guide](https://api.arrivamail.com/docs/claude-and-chatgpt).
+
+**Gemini CLI.** Run `gemini extensions install https://github.com/ArrivaMail/arrivamail`, then `/mcp auth arrivamail`.
 
 Works with Claude Code, Cursor, Codex and other AI coding tools:
 

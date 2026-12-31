@@ -37,10 +37,11 @@
   },
   "type": "module",
   "types": "./arrivamail.d.ts",
-  "version": "0.2.2",
+  "version": "0.3.0",
   "files": [
     "arrivamail.*",
     "tools.*",
+    "switch.mjs",
     "README.md",
     "LICENSE",
     "CHANGELOG.md"
@@ -82,5 +83,8 @@
   "publishConfig": {
     "access": "public"
   },
-  "module": "./arrivamail.mjs"
+  "module": "./arrivamail.mjs",
+  "bin": {
+    "arrivamail": "switch.mjs"
+  }
 }

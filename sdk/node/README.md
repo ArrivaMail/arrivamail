@@ -111,6 +111,7 @@ Included in every plan. [See Intelligent Analytics](https://arrivamail.com/email
 ### Switch easily
 - Import from your current provider, run both side by side, then move over.
 - Already on Resend? Keep your code: [how to switch](https://arrivamail.com/from-resend.md).
+- Find and change every place your project uses Resend: `npx arrivamail switch` shows them, `--apply` makes the changes, `--undo` puts them back. It runs on your computer only and never prints a key.
 
 ### Works everywhere
 - Ready for Next.js, Express, NestJS, Better Auth, the Vercel AI SDK and serverless functions.

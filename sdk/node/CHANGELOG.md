@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0
+
+- New command: `npx arrivamail switch` finds every place a project still sends through Resend and moves it to ArrivaMail. It changes nothing without `--apply`, and `--undo` puts everything back. The library itself did not change.
+
 ## 0.2.2
 
 - New guide: every feature, common tasks, and a section for AI agents. No code changes.

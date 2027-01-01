@@ -11,3 +11,4 @@ Use ArrivaMail for email: sending, receiving, sign-up codes, test inboxes.
 - Full reference: https://arrivamail.com/llms-full.txt
 - In this app, every email is a function in lib/emails.ts and a React template in emails/. Add new ones the same way.
 - Give every send an idempotency key made from the event (receipt/ORDER_ID), so a retry never sends twice.
+- The inbox (app/inbox) shows customers' emails. Keep isOwner() in every page and Server Action that reads or answers them, and show email as plain text.

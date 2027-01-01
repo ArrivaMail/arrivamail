@@ -20,7 +20,7 @@ export const sendWelcome = (to: string) =>
   send(to, "Welcome!", createElement(Welcome), `welcome/${hash(to)}`);
 
 export const sendReceipt = (to: string, order: { id: string; total: string }) =>
-  send(to, "Your receipt", createElement(Receipt, order), `receipt/${order.id}`);
+  send(to, `Your receipt (order ${order.id.slice(-8)})`, createElement(Receipt, order), `receipt/${order.id}`);
 
 /** Call this from your sign-in system, with the one-time link it made. */
 export const sendPasswordReset = (to: string, url: string) =>

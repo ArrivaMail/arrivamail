@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "setup": "node scripts/setup.mjs",
+    "predev": "node scripts/setup.mjs --first-run",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",

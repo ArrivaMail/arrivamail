@@ -18,7 +18,7 @@ export async function signUp(_: State, form: FormData): Promise<State> {
   try {
     const sent = await sendWelcome(email);
     if (sent.status === "pending_approval" && process.env.NODE_ENV === "development") {
-      return { ok: true, text: "Your email is waiting for your approval. Open the link that npm run setup printed to approve it." };
+      return { ok: true, text: "Your email is waiting for your approval. Open the link that the first run printed to approve it." };
     }
     return { ok: true, text: "Your welcome email is on its way." };
   } catch (e) {

@@ -1,0 +1,23 @@
+.page { box-sizing: border-box; max-width: 38rem; min-height: 100vh; margin: 0 auto; padding: 3rem 1.25rem; font: 17px/1.5 system-ui, sans-serif; color: #1a2332; background: #fff; text-align: left; }
+.page h1 { font-size: 2rem; line-height: 1.2; font-weight: 700; margin: 0 0 1rem; }
+.page p { margin: 0 0 1rem; }
+.page a { color: #0b5cad; text-decoration: underline; }
+.page label { display: block; font-weight: 600; }
+.page input:not([type="hidden"]), .page textarea { display: block; box-sizing: border-box; width: 100%; margin: .3rem 0 .8rem; padding: .6rem .8rem; font: inherit; color: inherit; background: #fff; border: 1px solid #67758a; border-radius: 6px; }
+.page button { padding: .6rem .8rem; font: inherit; color: #fff; background: #0b5cad; border: 0; border-radius: 6px; cursor: pointer; }
+.page button:disabled { opacity: .7; }
+.page form { margin: 0 0 1.25rem; }
+.page form p { min-height: 1.5em; margin: .5rem 0 0; }
+.list, .thread { margin: 0 0 1.25rem; padding: 0; list-style: none; }
+.list li { border-top: 1px solid #d5dce6; padding: .8rem 0; overflow-wrap: anywhere; }
+.page .list a { display: block; color: inherit; text-decoration: none; }
+.page .list a:hover strong { text-decoration: underline; }
+.thread li { border: 1px solid #d5dce6; border-radius: 10px; padding: .8rem 1rem; margin: 0 0 .8rem; overflow-wrap: anywhere; }
+.thread p { margin: 0 0 .4rem; }
+.thread .mine { background: #eef5fc; margin-left: 2rem; }
+.thread .theirs { margin-right: 2rem; }
+.text { white-space: pre-wrap; }
+.soft { color: #54687e; font-size: .9rem; }
+.new { background: #0b5cad; color: #fff; font-size: .75rem; padding: .1rem .45rem; border-radius: 99px; margin-left: .5rem; }
+.ok { color: #0a6b3d; }
+.bad { color: #a3211b; }

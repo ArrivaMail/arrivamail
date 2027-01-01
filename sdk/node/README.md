@@ -18,6 +18,14 @@ npm install arrivamail
 
 Node 18 or newer. TypeScript types included. ES modules and CommonJS. No dependencies.
 
+## Already have a Next.js app?
+
+```bash
+npx arrivamail add
+```
+
+It opens a free account, adds welcome, receipt and password-reset emails, and gives you an inbox at `/arrivamail` where you read and answer customers. It shows what it will do and asks first, never edits your code and installs no packages. `npx arrivamail add --undo` takes it out. Next.js 15 or newer.
+
 ## Quick start: send and receive email in Node.js
 
 ```js

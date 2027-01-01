@@ -6,8 +6,26 @@
     "setup": "node scripts/setup.mjs",
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "email": "email dev --dir emails --port 3001",
+    "test": "next build && node --test test/app.test.mjs"
   },
-  "dependencies": { "next": "^16.5.3", "react": "^19.3.1", "react-dom": "^19.3.1" },
-  "devDependencies": { "@types/node": "^22", "@types/react": "^19", "typescript": "^5" }
+  "dependencies": {
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-email": "^6.11.24",
+    "stripe": "^23.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "typescript": "^5"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "overrides": {
+    "domutils": "4.1.2"
+  }
 }

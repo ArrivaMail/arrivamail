@@ -11,7 +11,7 @@
 
 | Starter | What it does |
 |---|---|
-| [Next.js](nextjs) | A sign-up form that sends a welcome email, and an inbox you can see while you build |
+| [Next.js](nextjs) | Welcome, receipt and password-reset emails written in React, and an inbox you can see while you build |
 | [Python](python) | A FastAPI app that sends a welcome email and reads the inbox |
 | [Go](go) | The same with the standard library only |
 | [AI agent](agent-inbox) | An agent that answers its own email with Claude |

@@ -6,7 +6,7 @@ const res = await fetch("https://api.arrivamail.com/v1/sandbox/provision", {
 });
 const body = await res.json();
 if (!res.ok) { console.error(body.error?.message, body.error?.next_action); process.exit(1); }
-writeFileSync(".env.local", `ARRIVAMAIL_API_KEY=${body.api_key}\nARRIVAMAIL_INBOX_ID=${body.inbox.id}\nARRIVAMAIL_FROM=${body.inbox.address}\n`, { mode: 0o600 });
+writeFileSync(".env.local", `ARRIVAMAIL_API_KEY=${body.api_key}\nARRIVAMAIL_INBOX_ID=${body.inbox.id}\nARRIVAMAIL_FROM=${body.inbox.address}\nSTRIPE_WEBHOOK_SECRET=\n`, { mode: 0o600 });
 console.log(`Your email address: ${body.inbox.address}
 Your key is saved in .env.local. Keep that file private.
 

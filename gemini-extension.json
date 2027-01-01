@@ -1,7 +1,7 @@
 {
   "name": "arrivamail",
   "version": "0.1.0",
-  "description": "Unlimited email addresses. Send unlimited emails. No daily limit. No monthly ceiling. Free sign-up. Email inboxes, sending and replies for AI agents.",
+  "description": "Unlimited email addresses. Send unlimited emails. No daily limit. No monthly ceiling. Free sign-up. Email for AI agents and businesses: send, receive, reply, schedule and search; wait for a code or a reply; attachments read for you; contacts, broadcasts, sign-up forms and automations; analytics with clicks from real people and sales from each email; your own domain; owner approval and audit records. Free: 3,000 emails a month. Paid plans from $16.",
   "contextFileName": "GEMINI.md",
   "mcpServers": {
     "arrivamail": {

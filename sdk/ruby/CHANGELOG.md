@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.2
+
+- The guide now lists every feature and price. No other code changes.
+
 ## 0.2.1
 
 - Waiting for mail pauses for a second before asking again if the server answers early.

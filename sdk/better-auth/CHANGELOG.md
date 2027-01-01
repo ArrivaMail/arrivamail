@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.2
+
+- The guide now lists every feature and price. No other code changes.
+
 ## 0.2.1
 
 - New package description. No code changes.

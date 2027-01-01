@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.1
+
+- The guide now lists every feature and price. The library now reports its own version correctly. No other code changes.
+
 ## 0.4.0
 
 - New command: `npx arrivamail add` puts email into a Next.js app you already have: a free account, welcome, receipt and password-reset emails, and an inbox where you answer customers. It shows its plan and asks first, never edits your code, installs no packages, and `--undo` takes it out. The library itself did not change.

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.3
+
+- The guide now lists every feature and price. No other code changes.
+
 ## 0.2.2
 
 - Works with NestJS 10, 11 and 12.

@@ -22,7 +22,7 @@ import urllib.parse
 import urllib.request
 
 __all__ = ["ArrivaMail", "ArrivaMailError"]
-__version__ = "0.2.2"
+__version__ = "0.2.3"
 
 
 class _NoRedirect(urllib.request.HTTPRedirectHandler):

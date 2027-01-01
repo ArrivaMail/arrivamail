@@ -1,6 +1,6 @@
 [package]
 name = "arrivamail"
-version = "0.2.1"
+version = "0.2.2"
 edition = "2021"
 description = "ArrivaMail for Rust. Unlimited email addresses. Send unlimited emails. No daily limit. No monthly ceiling. Free sign-up."
 license = "MIT"

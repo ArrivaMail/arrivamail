@@ -1,0 +1,34 @@
+name: Publish .NET library
+
+# Runs only when started by hand from the Actions tab.
+on:
+  workflow_dispatch:
+    inputs:
+      user:
+        description: nuget.org user name
+        default: ArrivaMail
+        required: true
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: sdk/csharp
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - run: dotnet pack ArrivaMail.csproj -c Release -o out
+      - uses: NuGet/login@v1
+        id: login
+        with:
+          user: ${{ inputs.user }}
+      - run: dotnet nuget push out/*.nupkg --source https://api.nuget.org/v3/index.json --api-key "$NUGET_KEY"
+        env:
+          NUGET_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}

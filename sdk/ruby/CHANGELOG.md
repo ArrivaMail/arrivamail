@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.3
+
+- The store page now lists what ArrivaMail does and what it costs. No other code changes.
+
 ## 0.2.2
 
 - The guide now lists every feature and price. No other code changes.

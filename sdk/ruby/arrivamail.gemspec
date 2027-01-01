@@ -7,10 +7,12 @@ Gem::Specification.new do |spec|
   spec.version = ArrivaMail::VERSION
   spec.authors = ["ArrivaMail"]
   spec.summary = "ArrivaMail for Ruby. Unlimited email addresses. Send unlimited emails. No daily limit. No monthly ceiling. Free sign-up."
-  spec.description = "Thin, standard-library-only Ruby client for the ArrivaMail " \
-                     "API: create inboxes, send and reply, and block on " \
-                     "wait_for_code / wait_for_link / wait_for_message with " \
-                     "typed errors and Idempotency-Key support."
+  spec.description = "ArrivaMail: Unlimited email addresses. Send unlimited emails. No daily limit. " \
+                     "No monthly ceiling. Free sign-up. Email for AI agents and businesses: send, " \
+                     "receive, reply, schedule and search; wait for a code or a reply; attachments " \
+                     "read for you; contacts, broadcasts, sign-up forms and automations; analytics " \
+                     "with clicks from real people and sales from each email; your own domain; owner " \
+                     "approval and audit records. Free: 3,000 emails a month. Paid plans from $16."
   spec.email = ["support@arrivamail.com"]
   spec.homepage = "https://arrivamail.com"
   spec.license = "MIT"

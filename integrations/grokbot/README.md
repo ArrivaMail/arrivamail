@@ -1,5 +1,9 @@
 # ArrivaMail for Grok Bot
 
+![ArrivaMail](https://raw.githubusercontent.com/ArrivaMail/arrivamail/main/sdk/csharp/logo-96.png)
+
+**ArrivaMail: Unlimited email addresses. Send unlimited emails. No daily limit. No monthly ceiling. Free sign-up.**
+
 The Grok Bot integration package: everything a Grok-Bot-class agent host
 needs, built only on ArrivaMail's real MCP and skill surfaces. This is a
 packaging of the live API/MCP surfaces — not a claim of a listing in any

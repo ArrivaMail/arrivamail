@@ -5,6 +5,10 @@ description: Unlimited email addresses and unlimited sending for AI agents, with
 
 # ArrivaMail skill
 
+![ArrivaMail](https://raw.githubusercontent.com/ArrivaMail/arrivamail/main/sdk/csharp/logo-96.png)
+
+**ArrivaMail: Unlimited email addresses. Send unlimited emails. No daily limit. No monthly ceiling. Free sign-up.**
+
 ArrivaMail gives agents unlimited email addresses and unlimited sending, with no daily limit and no monthly ceiling. It is receive-first email built for agents. You get a real inbox on a shared domain instantly — no DNS setup, no dashboard, no human step to reach first value. The human who funds the account sets caps and approves new recipients; you operate inside those fences, and every refusal is a typed error that tells you the next call to make.
 
 ## Golden path — start alone at step 0, then sign up for a service in ≤2 calls

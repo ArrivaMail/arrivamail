@@ -1,5 +1,9 @@
 # ArrivaMail for HydraDB
 
+![ArrivaMail](https://raw.githubusercontent.com/ArrivaMail/arrivamail/main/sdk/csharp/logo-96.png)
+
+**ArrivaMail: Unlimited email addresses. Send unlimited emails. No daily limit. No monthly ceiling. Free sign-up.**
+
 The HydraDB integration package. HydraDB is a memory/context layer; this
 package wires ArrivaMail's mail surfaces next to it, using only
 ArrivaMail's real REST and MCP surfaces. This is a packaging of the live

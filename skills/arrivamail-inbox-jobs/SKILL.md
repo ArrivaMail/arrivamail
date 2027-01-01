@@ -5,6 +5,10 @@ description: Run ArrivaMail inbox jobs — wait for a verification code or magic
 
 # ArrivaMail — inbox jobs
 
+![ArrivaMail](https://raw.githubusercontent.com/ArrivaMail/arrivamail/main/sdk/csharp/logo-96.png)
+
+**ArrivaMail: Unlimited email addresses. Send unlimited emails. No daily limit. No monthly ceiling. Free sign-up.**
+
 Resend's inbox skill teaches an agent to *manage* an inbox: read unread,
 mark read, file things. This skill teaches the opposite: **ask for the
 outcome and let the server do the inbox work.** Every pattern below is

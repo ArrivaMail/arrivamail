@@ -1,5 +1,7 @@
 # ArrivaMail for OpenClaw
 
+![ArrivaMail](https://raw.githubusercontent.com/ArrivaMail/arrivamail/main/sdk/csharp/logo-96.png)
+
 **ArrivaMail: Unlimited email addresses. Send unlimited emails. No daily limit. No monthly ceiling. Free sign-up.**
 
 - `arrivamail/SKILL.md`: the skill published on ClawHub.

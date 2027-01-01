@@ -1,5 +1,7 @@
 # ArrivaMail
 
+![ArrivaMail](https://raw.githubusercontent.com/ArrivaMail/arrivamail/main/sdk/csharp/logo-96.png)
+
 **ArrivaMail: Unlimited email addresses. Send unlimited emails. No daily limit. No monthly ceiling. Free sign-up.**
 
 Give Claude real email addresses. Ask it to create an address, read and search mail, wait for a reply, send, reply and schedule.

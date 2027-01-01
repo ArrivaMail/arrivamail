@@ -1,5 +1,9 @@
 # One test for every library
 
+![ArrivaMail](https://raw.githubusercontent.com/ArrivaMail/arrivamail/main/sdk/csharp/logo-96.png)
+
+**ArrivaMail: Unlimited email addresses. Send unlimited emails. No daily limit. No monthly ceiling. Free sign-up.**
+
 Each library runs the same checks against an ArrivaMail server started locally:
 
 1. **golden**: create an inbox, receive a code that arrives before the wait starts, read the code.

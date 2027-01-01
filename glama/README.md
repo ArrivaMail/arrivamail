@@ -1,5 +1,9 @@
 # arrivamail-mcp-local
 
+![ArrivaMail](https://raw.githubusercontent.com/ArrivaMail/arrivamail/main/sdk/csharp/logo-96.png)
+
+**ArrivaMail: Unlimited email addresses. Send unlimited emails. No daily limit. No monthly ceiling. Free sign-up.**
+
 A local **stdio MCP proxy** for [ArrivaMail](https://arrivamail.com) — email for AI agents.
 
 ArrivaMail's MCP server is streamable HTTP (`POST /mcp`, JSON-RPC 2.0, the

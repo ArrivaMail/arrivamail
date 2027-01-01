@@ -37,11 +37,12 @@
   },
   "type": "module",
   "types": "./arrivamail.d.ts",
-  "version": "0.4.2",
+  "version": "0.5.0",
   "files": [
     "arrivamail.*",
     "tools.*",
     "cli.mjs",
+    "commands.mjs",
     "add.mjs",
     "add",
     "switch.mjs",

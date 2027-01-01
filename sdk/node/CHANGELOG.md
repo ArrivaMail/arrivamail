@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.0
+
+- New commands, so you can use ArrivaMail from a terminal: `signup`, `login`, `logout`, `whoami`, `inboxes`, `send`, `messages`, `read`, `wait`, `reply`, `usage` and `api`. Every command takes `--json`. The key is read from `ARRIVAMAIL_API_KEY` or a file only you can read, and is never printed. The library itself did not change.
+
 ## 0.4.2
 
 - `waitFor` now pauses for one second before asking again when the wait endpoint answers early, instead of asking again at once.

@@ -1,0 +1,44 @@
+name: Build signed Java package
+
+# Started by hand. Builds and signs the Maven Central package, sends the public key to a
+# key server, and puts the package on the branch java-bundle for upload at central.sonatype.com.
+# It needs no stored key or password, and publishes nothing by itself.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Make a signing key
+        run: |
+          gpg --batch --pinentry-mode loopback --passphrase '' --quick-generate-key 'ArrivaMail <support@arrivamail.com>' rsa4096 sign 2y
+          KEY=$(gpg --list-secret-keys --with-colons | awk -F: '/^fpr/{print $10; exit}')
+          gpg --keyserver hkps://keyserver.ubuntu.com --send-keys "$KEY"
+          for i in $(seq 1 20); do
+            curl -fsS "https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x$KEY" -o /dev/null && exit 0
+            sleep 6
+          done
+          exit 1
+      - name: Build, sign and check
+        working-directory: sdk/java
+        run: |
+          echo '<settings><servers><server><id>central</id><username>unused</username><password>unused</password></server></servers></settings>' > /tmp/s.xml
+          mvn -B -s /tmp/s.xml -Prelease -DskipTests -DskipPublishing=true deploy
+          cp target/central-publishing/central-bundle.zip /tmp/
+          mkdir /tmp/c && cd /tmp/c && unzip -q ../central-bundle.zip
+          find . -name '*.asc' -print0 | xargs -0 -n1 gpg --verify
+      - name: Put the package on its own branch
+        run: |
+          mkdir /tmp/b && cd /tmp/b && git init -q -b java-bundle
+          cp /tmp/central-bundle.zip . && sha256sum central-bundle.zip | tee SHA256
+          git add . && git -c user.name=ArrivaMail -c user.email=hello@arrivamail.com commit -qm "Signed Java package"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" java-bundle

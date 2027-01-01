@@ -1,10 +1,14 @@
 name: arrivamail
 description: >-
-  ArrivaMail Dart client — agent-first email API: create an inbox, wait
-  for the verification code (already extracted), send and reply.
-  Zero dependencies: dart:io + dart:convert only.
+  ArrivaMail for Dart. Unlimited email addresses. Send unlimited emails.
+  No daily limit. No monthly ceiling. Free sign-up. Email for AI agents and apps.
 version: 0.2.0
 homepage: https://arrivamail.com
+topics:
+  - email
+  - ai
+  - mcp
+  - otp
 repository: https://github.com/ArrivaMail/arrivamail
 environment:
   sdk: ^3.0.0

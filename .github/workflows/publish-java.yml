@@ -33,7 +33,14 @@ jobs:
             curl -fsS "https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x$KEY" -o /dev/null && break
             sleep 6
           done
-      - run: mvn -B -Prelease -DskipTests deploy
+      # CENTRAL_TOKEN holds the block Maven Central gives for a user token.
+      - name: Publish
         env:
-          CENTRAL_USERNAME: ${{ secrets.CENTRAL_USERNAME }}
-          CENTRAL_PASSWORD: ${{ secrets.CENTRAL_PASSWORD }}
+          CENTRAL_TOKEN: ${{ secrets.CENTRAL_TOKEN }}
+        run: |
+          part() { printf '%s' "$CENTRAL_TOKEN" | tr -d '\r\n' | sed -n "s:.*<$1>[[:space:]]*\([^<[:space:]]*\)[[:space:]]*</$1>.*:\1:p"; }
+          CENTRAL_USERNAME=$(part username); CENTRAL_PASSWORD=$(part password)
+          [ -n "$CENTRAL_USERNAME" ] && [ -n "$CENTRAL_PASSWORD" ] || { echo "CENTRAL_TOKEN is not a Maven Central token block"; exit 1; }
+          echo "::add-mask::$CENTRAL_USERNAME"; echo "::add-mask::$CENTRAL_PASSWORD"
+          export CENTRAL_USERNAME CENTRAL_PASSWORD
+          mvn -B -Prelease -DskipTests -DautoPublish=true -DwaitUntil=published deploy

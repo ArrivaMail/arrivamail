@@ -37,7 +37,7 @@
   },
   "type": "module",
   "types": "./arrivamail.d.ts",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "files": [
     "arrivamail.*",
     "tools.*",

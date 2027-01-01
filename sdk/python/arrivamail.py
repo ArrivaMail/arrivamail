@@ -22,7 +22,7 @@ import urllib.parse
 import urllib.request
 
 __all__ = ["ArrivaMail", "ArrivaMailError"]
-__version__ = "0.2.3"
+__version__ = "0.2.4"
 
 
 class _NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -248,6 +248,8 @@ class ArrivaMail:
             if time.monotonic() >= deadline:
                 return last or {"status": "timeout", "waited_ms": int(timeout * 1000),
                                 "for": for_, "cursor": cursor}
+            # If the server answered early, pause before asking again.
+            time.sleep(min(1.0, max(0.0, deadline - time.monotonic())))
 
     def send(self, to=None, subject=None, text=None, html=None,
              from_inbox_id=None, from_address=None, idempotency_key=None,

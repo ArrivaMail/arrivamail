@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.2
+
+- `waitFor` now pauses for one second before asking again when the wait endpoint answers early, instead of asking again at once.
+
 ## 0.4.1
 
 - The guide now lists every feature and price. The library now reports its own version correctly. No other code changes.

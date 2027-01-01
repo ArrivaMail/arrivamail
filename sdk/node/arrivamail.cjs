@@ -23,7 +23,7 @@ __export(arrivamail_exports, {
   default: () => arrivamail_default
 });
 module.exports = __toCommonJS(arrivamail_exports);
-const VERSION = "0.4.1";
+const VERSION = "0.4.2";
 class ArrivaMailError extends Error {
   constructor({ status = 0, code = "network_error", message, nextAction = null, requestId = null, details = void 0 } = {}) {
     super(message ?? code);
@@ -212,6 +212,8 @@ class ArrivaMail {
       last = result;
       if (result?.cursor) cursor = result.cursor;
       if (Date.now() >= deadline) return last ?? { status: "timeout", waited_ms: timeout * 1e3, for: want, cursor: cursor ?? null };
+      // If the server answered early, pause before asking again.
+      await new Promise((resolve) => setTimeout(resolve, Math.min(1e3, deadline - Date.now())));
     }
   }
   /** POST /v1/messages/send — { fromInboxId } or { from } plus to/subject/text. */

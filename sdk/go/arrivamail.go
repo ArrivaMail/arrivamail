@@ -125,7 +125,7 @@ func NewClient(apiKey, baseURL string, opts ...Option) (*Client, error) {
 }
 
 // Version is the client version, sent in the User-Agent header.
-const Version = "0.2.0"
+const Version = "0.2.1"
 
 // noRedirect: the API never redirects, so a 3xx is returned as an error
 // instead of carrying the key anywhere else.
@@ -535,6 +535,16 @@ func (c *Client) WaitFor(ctx context.Context, inboxID string, o *WaitForOptions)
 				return last, nil
 			}
 			return &WaitResult{Status: "timeout", WaitedMs: int64(timeoutS) * 1000, For: want}, nil
+		}
+		// If the server answered early, pause before asking again.
+		pause := time.Until(deadline)
+		if pause > time.Second {
+			pause = time.Second
+		}
+		select {
+		case <-ctx.Done():
+			return nil, ctx.Err()
+		case <-time.After(pause):
 		}
 	}
 }

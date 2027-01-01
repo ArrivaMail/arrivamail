@@ -67,6 +67,11 @@ class ArrivaMailTransport extends AbstractTransport
             'text' => $email->getTextBody(),
             'html' => $email->getHtmlBody(),
         ];
+        // The API takes one Reply-To address; a contact form needs it.
+        $replyTo = $addresses($email->getReplyTo());
+        if ($replyTo) {
+            $payload['reply_to'] = $replyTo[0];
+        }
         if ($inboxId) {
             $payload['fromInboxId'] = $inboxId;
         } else {
@@ -77,11 +82,19 @@ class ArrivaMailTransport extends AbstractTransport
         $attachments = [];
         foreach ($email->getAttachments() as $part) {
             if ($part instanceof DataPart) {
-                $attachments[] = [
+                $attachment = [
                     'filename' => $part->getFilename() ?? 'attachment',
                     'content_type' => $part->getMediaType() . '/' . $part->getMediaSubtype(),
                     'content_base64' => base64_encode($part->getBody()),
                 ];
+                // An embedded picture is shown in the body through its cid.
+                $name = $part->getName();
+                if ($name !== null && str_contains((string) $email->getHtmlBody(), 'cid:' . $name)) {
+                    $attachment['content_id'] = $name;
+                } elseif ($part->hasContentId()) {
+                    $attachment['content_id'] = $part->getContentId();
+                }
+                $attachments[] = $attachment;
             }
         }
         if ($attachments) {

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.4
+
+- `wait_for` now pauses for one second before asking again when the wait endpoint answers early, instead of asking again at once.
+
 ## 0.2.3
 
 - The guide now lists every feature and price. No other code changes.

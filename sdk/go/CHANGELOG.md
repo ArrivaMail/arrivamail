@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+- `WaitFor` now pauses for one second before asking again when the wait endpoint answers early, instead of looping with no pause (the same fix the PHP, Ruby, Java, Rust and .NET libraries received in 0.2.1).
+
 ## 0.2.0
 
 First public release, after a full audit of every library.

@@ -29,6 +29,17 @@ use Symfony\Component\Mailer\Transport\TransportInterface;
  */
 class ArrivaMailTransportFactory extends AbstractTransportFactory
 {
+    /**
+     * Symfony Mailer 8 removed create() from AbstractTransportFactory —
+     * factories implement it themselves. On 6.4/7 this overrides the
+     * inherited create() with the same behaviour (scheme check, then
+     * doCreate), so one class serves all supported majors.
+     */
+    public function create(#[\SensitiveParameter] Dsn $dsn): TransportInterface
+    {
+        return $this->doCreate($dsn);
+    }
+
     protected function doCreate(Dsn $dsn): TransportInterface
     {
         if ('arrivamail' !== $dsn->getScheme()) {

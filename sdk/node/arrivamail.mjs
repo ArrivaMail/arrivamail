@@ -10,7 +10,7 @@
 // throw ArrivaMailError carrying the server's typed error shape:
 // { error: { code, message, next_action, request_id } }.
 
-export const VERSION = "0.4.1";
+export const VERSION = "0.4.2";
 
 export class ArrivaMailError extends Error {
   constructor({ status = 0, code = "network_error", message, nextAction = null, requestId = null, details = undefined } = {}) {
@@ -194,6 +194,8 @@ export class ArrivaMail {
       last = result;
       if (result?.cursor) cursor = result.cursor;
       if (Date.now() >= deadline) return last ?? { status: "timeout", waited_ms: timeout * 1000, for: want, cursor: cursor ?? null };
+      // If the server answered early, pause before asking again.
+      await new Promise((resolve) => setTimeout(resolve, Math.min(1000, deadline - Date.now())));
     }
   }
 

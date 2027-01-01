@@ -1,0 +1,24 @@
+name: Publish Ruby library
+
+# Runs only when started by hand from the Actions tab.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: sdk/ruby
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+      - run: gem build arrivamail.gemspec -o arrivamail.gem
+      - uses: rubygems/configure-rubygems-credentials@v1.0.0
+      - run: gem push arrivamail.gem

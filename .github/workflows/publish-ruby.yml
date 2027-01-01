@@ -20,5 +20,7 @@ jobs:
         with:
           ruby-version: "3.3"
       - run: gem build arrivamail.gemspec -o arrivamail.gem
-      - uses: rubygems/configure-rubygems-credentials@v1.0.0
+      - uses: rubygems/configure-rubygems-credentials@v2.2.0
+        with:
+          owner: "260720"
       - run: gem push arrivamail.gem

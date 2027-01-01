@@ -79,7 +79,7 @@ public final class ArrivaMail {
     }
 
     /** Client version, sent in the User-Agent header. */
-    public static final String VERSION = "0.2.1";
+    public static final String VERSION = "0.2.2";
 
     private static boolean isSecure(String raw) {
         try {

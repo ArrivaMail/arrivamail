@@ -12,7 +12,7 @@ Email for AI agents and the businesses that run them. Your agent gets its own ad
 <dependency>
   <groupId>com.arrivamail</groupId>
   <artifactId>arrivamail</artifactId>
-  <version>0.2.1</version>
+  <version>0.2.2</version>
 </dependency>
 ```
 

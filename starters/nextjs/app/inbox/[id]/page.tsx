@@ -36,12 +36,12 @@ export default async function Conversation({ params }: { params: Promise<{ id: s
   const last = messages.findLast((m) => m.direction === "inbound");
   if (!last) notFound();
   return (
-    <main>
+    <div className="narrow">
       <Refresh />
-      <p><Link href="/inbox">← Inbox</Link></p>
+      <Link className="back" href="/inbox">← Inbox</Link>
       <h1>{messages[0].subject || "(no subject)"}</h1>
       <ol className="thread">{messages.map((m) => <Email key={m.id} m={m} />)}</ol>
       <ReplyForm messageId={last.id} to={last.from.name || last.from.address} />
-    </main>
+    </div>
   );
 }

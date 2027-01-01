@@ -1,7 +1,7 @@
 <p align="center">
   <a href="https://arrivamail.com"><picture>
-    <source media="(prefers-color-scheme: dark)" srcset="../../assets/logo-dark.svg">
-    <img src="../../assets/logo.svg" alt="ArrivaMail" width="300">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ArrivaMail/arrivamail/main/assets/logo-dark.svg">
+    <img src="https://raw.githubusercontent.com/ArrivaMail/arrivamail/main/assets/logo.svg" alt="ArrivaMail" width="300">
   </picture></a>
 </p>
 
@@ -28,11 +28,22 @@ Open http://localhost:3000/inbox and press **Try it with a practice customer**. 
 
 `sendPasswordReset` is ready to call from your own sign-in system. This starter does not include one, or a database.
 
+## Deploy on Vercel
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FArrivaMail%2Farrivamail%2Ftree%2Fmain%2Fstarters%2Fnextjs&project-name=my-app&repository-name=my-app&env=ARRIVAMAIL_API_KEY%2CARRIVAMAIL_INBOX_ID%2CARRIVAMAIL_FROM%2CINBOX_PASSWORD&envDescription=Run%20the%20app%20once%20on%20your%20computer.%20It%20makes%20all%20four%20and%20saves%20them%20in%20.env.local.&envLink=https%3A%2F%2Fgithub.com%2FArrivaMail%2Farrivamail%2Ftree%2Fmain%2Fstarters%2Fnextjs%23deploy-on-vercel)
+
+1. Run the app once on your computer with the command above. It makes your settings and saves them in `.env.local`.
+2. Open the link that the first run printed and confirm your email, so your account stays open. It is free and needs no card.
+3. Press the button. Copy the four values it asks for from `.env.local`.
+4. Your inbox is at `/inbox` on your new site. Any user name works, and the password is your `INBOX_PASSWORD`.
+
+To show the app without sending anything, set `ARRIVAMAIL_DEMO=1` instead. It then uses made-up customers and ignores your key.
+
 ## Before you launch
 
 - Send from your own verified domain, and that email goes straight out. From our shared domain, the first email to someone new waits for your approval: open the link the first run printed, then approve it. People who wrote to you first never wait.
 - To get replies in this app on your own domain, publish its MX record, make an address on it, and set `ARRIVAMAIL_FROM` and `ARRIVAMAIL_INBOX_ID` to that address. Otherwise replies go wherever the domain's email goes today.
-- Sign-ups are limited to 5 an hour for each visitor, in `lib/rate-limit.ts`. It covers one server. On serverless hosting, use your host's rate limiting.
+- Sign-ups are limited to 5 an hour for each visitor, in `lib/rate-limit.ts`. It covers one server. On Vercel and other serverless hosting, add a rate limit in your host's firewall settings too.
 - Set the values from `.env.local` on your host. Without `INBOX_PASSWORD`, the inbox stays closed.
 
 **ArrivaMail: Unlimited email addresses. Send unlimited emails. No daily limit. No monthly ceiling. Free sign-up.** [arrivamail.com](https://arrivamail.com)

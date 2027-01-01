@@ -1,15 +1,20 @@
-import Link from "next/link";
+import { welcomePreview } from "../lib/emails";
 import { SignUpForm } from "./form";
 
 export const dynamic = "force-dynamic";
 
-export default function Page() {
+export default async function Page() {
   return (
-    <main>
-      <h1>Sign up</h1>
-      <p>We send you a welcome email.</p>
-      <SignUpForm />
-      {process.env.NODE_ENV === "development" && <p>Running on your computer: <Link href="/inbox">open your inbox</Link> to see customers reply.</p>}
-    </main>
+    <div className="split">
+      <section>
+        <h1>Create your account</h1>
+        <p className="lead">We send you a welcome email. Reply to it and a person answers.</p>
+        <SignUpForm />
+      </section>
+      <figure>
+        <figcaption><strong>Acme</strong><span className="soft">The email we send</span></figcaption>
+        <iframe title="The welcome email" srcDoc={await welcomePreview()} sandbox="" />
+      </figure>
+    </div>
   );
 }

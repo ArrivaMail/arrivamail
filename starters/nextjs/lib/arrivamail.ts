@@ -1,8 +1,10 @@
 import "server-only";
+import { demo, demoCall } from "./demo";
 
 const BASE = process.env.ARRIVAMAIL_BASE_URL ?? "https://api.arrivamail.com";
 
 async function call<T>(method: string, path: string, body?: unknown, idempotencyKey?: string): Promise<T> {
+  if (demo) return demoCall(method, path) as T;
   const key = process.env.ARRIVAMAIL_API_KEY;
   if (!key) throw new Error("ARRIVAMAIL_API_KEY is not set. Run: npm run setup");
   const request = () =>

@@ -22,6 +22,9 @@ export const sendWelcome = (to: string) =>
 export const sendReceipt = (to: string, order: { id: string; total: string }) =>
   send(to, `Your receipt (order ${order.id.slice(-8)})`, createElement(Receipt, order), `receipt/${order.id}`);
 
+/** The welcome email as a page, to show beside the sign-up form. */
+export const welcomePreview = () => render(createElement(Welcome));
+
 /** Call this from your sign-in system, with the one-time link it made. */
 export const sendPasswordReset = (to: string, url: string) =>
   send(to, "Reset your password", createElement(PasswordReset, { url }), `reset/${hash(url)}`);

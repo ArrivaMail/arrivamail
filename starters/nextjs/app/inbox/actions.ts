@@ -4,10 +4,11 @@ import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { conversations, practiceEmail, reply } from "../../lib/arrivamail";
+import { demo } from "../../lib/demo";
 import { sendReceipt } from "../../lib/emails";
 import { isOwner } from "../../lib/owner";
 
-export type ReplyState = { ok: boolean; text: string } | null;
+export type ReplyState = { ok: boolean; text: string; draft?: string } | null;
 
 // Server Actions can be called from any address, so each one checks for itself.
 const mustBeOwner = async () => {
@@ -19,6 +20,7 @@ export async function sendReply(_: ReplyState, form: FormData): Promise<ReplySta
   const messageId = String(form.get("messageId") ?? "");
   const text = String(form.get("text") ?? "").trim();
   if (!text || !/^msg_[a-z0-9]+$/.test(messageId)) return { ok: false, text: "Write a reply first." };
+  if (demo) return { ok: true, text: "This is a demo, so your reply was not sent. In your app, it goes out now." };
   try {
     // The same answer to the same email is sent once, even after a double click.
     const sent = await reply(messageId, text, `reply/${createHash("sha256").update(`${messageId}\n${text}`).digest("hex")}`);
@@ -26,7 +28,7 @@ export async function sendReply(_: ReplyState, form: FormData): Promise<ReplySta
     return { ok: true, text: sent.status === "pending_approval" ? "Your reply is waiting for your approval in ArrivaMail." : "Reply sent." };
   } catch (e) {
     console.error(e);
-    return { ok: false, text: "We could not send your reply. Please try again." };
+    return { ok: false, text: "We could not send your reply. Please try again.", draft: text };
   }
 }
 

@@ -4,12 +4,14 @@ import { signUp } from "./actions";
 
 export function SignUpForm() {
   const [state, action, pending] = useActionState(signUp, null);
+  const wrong = state?.ok === false;
   return (
     <form action={action}>
       <label htmlFor="email">Your email</label>
-      <input id="email" name="email" type="email" autoComplete="email" required />
+      <input id="email" name="email" type="email" autoComplete="email" spellCheck={false} placeholder="ada@example.com…"
+        defaultValue={state?.email} key={state?.email} aria-invalid={wrong} aria-describedby="result" required />
       <button disabled={pending}>{pending ? "Signing up…" : "Sign up"}</button>
-      <p role="status" className={state?.ok ? "ok" : "bad"}>{state?.text}</p>
+      <p id="result" role="status" className={wrong ? "bad" : "ok"}>{state?.text}</p>
     </form>
   );
 }

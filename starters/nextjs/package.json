@@ -1,6 +1,7 @@
 {
   "name": "arrivamail-nextjs-starter",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "setup": "node scripts/setup.mjs",

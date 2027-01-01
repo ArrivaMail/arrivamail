@@ -87,7 +87,7 @@ test("a short outage is retried with the same key, a longer one is reported", as
 
 test("bad addresses are refused and sign-ups are limited", async () => {
   reset();
-  assert.match(await signUp("a@b.com,c@d.com", "3.3.3.3"), /valid email/);
+  assert.match(await signUp("a@b.com,c@d.com", "3.3.3.3"), /email address like/);
   assert.equal(calls.length, 0);
   for (let i = 0; i < 5; i++) await signUp(`x${i}@example.com`, "3.3.3.3");
   assert.match(await signUp("x9@example.com", "3.3.3.3"), /Too many/);
@@ -148,4 +148,28 @@ test("a stranger cannot send a reply, even through another page", async () => {
   reset();
   for (const path of ["/", "/inbox/thr_1"]) await post(path, fields, { text: "Not me" });
   assert.equal(calls.length, 0);
+});
+
+test("the demo is open to everyone, and never reads or sends email", async () => {
+  reset();
+  const at = `http://127.0.0.1:${PORT + 1}`;
+  const show = spawn(process.execPath, ["node_modules/next/dist/bin/next", "start", "-p", PORT + 1], {
+    stdio: "ignore", env: { ...process.env, ARRIVAMAIL_DEMO: "1", ARRIVAMAIL_API_KEY: "local", ARRIVAMAIL_BASE_URL: `http://127.0.0.1:${api.address().port}` },
+  });
+  try {
+    for (let i = 0; i < 100 && !(await fetch(at).catch(() => null))?.ok; i++) await new Promise((r) => setTimeout(r, 200));
+    const answer = async (path, fields) => {
+      const html = await (await fetch(at + path)).text();
+      assert.match(html, /No email is sent/);
+      const form = new FormData();
+      for (const [k, v] of [...hidden(html), ...Object.entries(fields)]) form.append(k, v);
+      const res = await fetch(at + path, { method: "POST", body: form, headers: { origin: at } });
+      return (await res.text()).match(/role="status"[^>]*>([^<]*)</)?.[1];
+    };
+    assert.match(await (await fetch(`${at}/inbox`)).text(), /Ada Park/);
+    assert.match(await answer("/", { email: "ada@example.com" }), /no email was sent/);
+    assert.match(await answer("/inbox/thr_a", { text: "Of course." }), /was not sent/);
+    assert.equal((await fetch(`${at}/inbox/thr_zzz`)).status, 404);
+    assert.deepEqual([calls, reads], [[], []]);
+  } finally { show.kill(); }
 });

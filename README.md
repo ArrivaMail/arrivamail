@@ -140,6 +140,7 @@ Included in every plan. [See Intelligent Analytics](https://arrivamail.com/email
 - Already on Resend? Keep your code: [how to switch](https://arrivamail.com/from-resend.md).
 - Find and change every place a Node.js project uses Resend: `npx arrivamail switch` shows them, `--apply` makes the changes, `--undo` puts them back.
 - Add email and a customer inbox to a Next.js app: `npx arrivamail add`.
+- Use it from a terminal: `npx arrivamail signup`, `send`, `messages`, `wait` and more. `npx arrivamail` lists every command, and `--json` makes any of them easy for an agent to read.
 
 ### Works everywhere
 - REST API, SMTP, a command line tool, and libraries for 10 languages: Node.js, Python, Go, Rust, .NET, Java, PHP, Ruby, Elixir and Dart.

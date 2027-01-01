@@ -1,0 +1,26 @@
+name: Publish Dart library
+
+# pub.dev takes the first version by hand (dart pub publish). After that, turn on
+# automated publishing for this repository on pub.dev with the tag pattern
+# arrivamail-dart-v{{version}}, and a tag such as arrivamail-dart-v0.2.1 publishes it.
+on:
+  push:
+    tags:
+      - "arrivamail-dart-v[0-9]+.[0-9]+.[0-9]+"
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: sdk/dart
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+      - run: dart pub get
+      - run: dart analyze lib
+      - run: dart pub publish --force

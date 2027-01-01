@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+- Waiting for mail pauses for a second before asking again if the server answers early.
+
 ## 0.2.0
 
 First public release, after a full audit of every library.

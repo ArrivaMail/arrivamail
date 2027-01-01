@@ -1,15 +1,15 @@
 {
   "name": "arrivamail/laravel",
-  "description": "ArrivaMail for Laravel: a mail transport plus the full agent client (inboxes, wait for code, send, reply).",
+  "description": "ArrivaMail for Laravel. Unlimited email addresses. Send unlimited emails. No daily limit. No monthly ceiling. Free sign-up.",
   "license": "MIT",
   "type": "library",
   "homepage": "https://arrivamail.com",
   "require": {
     "php": ">=8.1",
     "arrivamail/arrivamail": "^0.2",
-    "illuminate/support": "^10.0|^11.0|^12.0",
-    "illuminate/mail": "^10.0|^11.0|^12.0",
-    "symfony/mailer": "^6.4|^7.0"
+    "illuminate/support": "^10.0|^11.0|^12.0|^13.0",
+    "illuminate/mail": "^10.0|^11.0|^12.0|^13.0",
+    "symfony/mailer": "^6.4|^7.0|^8.0"
   },
   "autoload": {
     "psr-4": {
@@ -22,5 +22,28 @@
         "ArrivaMail\\Laravel\\ArrivaMailServiceProvider"
       ]
     }
-  }
+  },
+  "keywords": [
+    "arrivamail",
+    "laravel",
+    "mail",
+    "email",
+    "mail-driver",
+    "transactional-email",
+    "inbox",
+    "ai-agents"
+  ],
+  "support": {
+    "email": "support@arrivamail.com",
+    "docs": "https://arrivamail.com/docs",
+    "source": "https://github.com/ArrivaMail/arrivamail",
+    "issues": "https://github.com/ArrivaMail/arrivamail/issues"
+  },
+  "authors": [
+    {
+      "name": "ArrivaMail",
+      "email": "support@arrivamail.com",
+      "homepage": "https://arrivamail.com"
+    }
+  ]
 }

@@ -7,7 +7,7 @@
   "config": {
     "sort-packages": true
   },
-  "description": "ArrivaMail PHP client — agent-first email API: create an inbox, wait for the verification code. Thin client, ext-curl only, no dependencies.",
+  "description": "ArrivaMail for PHP. Unlimited email addresses. Send unlimited emails. No daily limit. No monthly ceiling. Free sign-up.",
   "license": "MIT",
   "name": "arrivamail/arrivamail",
   "require": {
@@ -16,5 +16,28 @@
     "php": ">=8.1"
   },
   "type": "library",
-  "homepage": "https://arrivamail.com"
+  "homepage": "https://arrivamail.com",
+  "keywords": [
+    "arrivamail",
+    "email",
+    "email-api",
+    "transactional-email",
+    "inbox",
+    "verification-code",
+    "otp",
+    "ai-agents"
+  ],
+  "support": {
+    "email": "support@arrivamail.com",
+    "docs": "https://arrivamail.com/docs",
+    "source": "https://github.com/ArrivaMail/arrivamail",
+    "issues": "https://github.com/ArrivaMail/arrivamail/issues"
+  },
+  "authors": [
+    {
+      "name": "ArrivaMail",
+      "email": "support@arrivamail.com",
+      "homepage": "https://arrivamail.com"
+    }
+  ]
 }

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1
+
+- Installs on Laravel 13.
+- Reply-To is sent.
+- Embedded pictures show in the email body.
+
 ## 0.2.0
 
 First public release, after a full audit of every library.

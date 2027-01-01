@@ -6,9 +6,12 @@
     <Nullable>enable</Nullable>
     <LangVersion>latest</LangVersion>
     <PackageId>ArrivaMail</PackageId>
-    <Version>0.2.0</Version>
+    <Version>0.2.1</Version>
     <Authors>ArrivaMail</Authors>
-    <Description>ArrivaMail — receive-first email API for AI agents. Provision an inbox in one call, block on WaitForCodeAsync for an already-extracted verification code, send and reply from the same inbox.</Description>
+    <Description>ArrivaMail for .NET. Unlimited email addresses. Send unlimited emails. No daily limit. No monthly ceiling. Free sign-up.</Description>
+    <PackageIcon>icon.png</PackageIcon>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
     <PackageProjectUrl>https://arrivamail.com</PackageProjectUrl>
     <RepositoryUrl>https://github.com/ArrivaMail/arrivamail</RepositoryUrl>
     <PackageReadmeFile>README.md</PackageReadmeFile>
@@ -22,6 +25,7 @@
 
   <ItemGroup>
     <None Include="README.md" Pack="true" PackagePath="\" />
+    <None Include="icon.png" Pack="true" PackagePath="\" />
   </ItemGroup>
 
 </Project>

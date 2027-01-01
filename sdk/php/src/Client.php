@@ -29,7 +29,7 @@ namespace ArrivaMail;
  */
 class Client
 {
-    public const VERSION = '0.2.0';
+    public const VERSION = '0.2.1';
 
     private ?string $apiKey;
     private string $baseUrl;
@@ -446,6 +446,8 @@ class Client
                     'cursor' => $cursor,
                 ];
             }
+            // If the server answered early, pause before asking again.
+            usleep(1_000_000);
         }
     }
 

@@ -100,7 +100,7 @@ public sealed class ArrivaMailClient : IDisposable
     {
         using var request = new HttpRequestMessage(method, BaseUrl + path);
         request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", _apiKey);
-        request.Headers.TryAddWithoutValidation("User-Agent", "arrivamail-dotnet/0.2.0");
+        request.Headers.TryAddWithoutValidation("User-Agent", "arrivamail-dotnet/0.2.1");
         if (!string.IsNullOrEmpty(idempotencyKey))
             request.Headers.TryAddWithoutValidation("Idempotency-Key", idempotencyKey);
         if (body is not null)
@@ -346,6 +346,8 @@ public sealed class ArrivaMailClient : IDisposable
             {
                 return last ?? ParseJson($$"""{"status":"timeout","waited_ms":{{totalSeconds * 1000}},"for":"{{want}}","cursor":{{(cursor is null ? "null" : JsonSerializer.Serialize(cursor))}}}""");
             }
+            // If the server answered early, pause before asking again.
+            await Task.Delay(1000, cancellationToken).ConfigureAwait(false);
         }
     }
 

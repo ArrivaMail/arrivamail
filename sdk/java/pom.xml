@@ -6,11 +6,11 @@
 
   <groupId>com.arrivamail</groupId>
   <artifactId>arrivamail</artifactId>
-  <version>0.2.0</version>
+  <version>0.2.1</version>
   <packaging>jar</packaging>
 
   <name>arrivamail</name>
-  <description>ArrivaMail Java client — thin, dependency-free SDK for the agent-first email API (receive-first: inboxes, wait-for-code/link/message, send, verification jobs).</description>
+  <description>ArrivaMail for Java. Unlimited email addresses. Send unlimited emails. No daily limit. No monthly ceiling. Free sign-up.</description>
   <url>https://arrivamail.com</url>
 
   <licenses><license><name>MIT License</name><url>https://opensource.org/license/mit</url></license></licenses>
@@ -35,4 +35,41 @@
       </plugin>
     </plugins>
   </build>
+
+  <!-- Maven Central needs sources, javadoc and signatures: mvn -Prelease deploy -->
+  <profiles>
+    <profile>
+      <id>release</id>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-source-plugin</artifactId>
+            <version>3.3.1</version>
+            <executions><execution><id>sources</id><goals><goal>jar-no-fork</goal></goals></execution></executions>
+          </plugin>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-javadoc-plugin</artifactId>
+            <version>3.11.2</version>
+            <configuration><doclint>none</doclint></configuration>
+            <executions><execution><id>javadoc</id><goals><goal>jar</goal></goals></execution></executions>
+          </plugin>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-gpg-plugin</artifactId>
+            <version>3.2.7</version>
+            <executions><execution><id>sign</id><phase>verify</phase><goals><goal>sign</goal></goals></execution></executions>
+          </plugin>
+          <plugin>
+            <groupId>org.sonatype.central</groupId>
+            <artifactId>central-publishing-maven-plugin</artifactId>
+            <version>0.7.0</version>
+            <extensions>true</extensions>
+            <configuration><publishingServerId>central</publishingServerId></configuration>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
 </project>

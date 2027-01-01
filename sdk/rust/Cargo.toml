@@ -1,8 +1,8 @@
 [package]
 name = "arrivamail"
-version = "0.2.0"
+version = "0.2.1"
 edition = "2021"
-description = "Thin async Rust client for ArrivaMail, the agent-first email API (receive-first: inboxes, wait-for-code/link/message, send/reply, verification jobs)."
+description = "ArrivaMail for Rust. Unlimited email addresses. Send unlimited emails. No daily limit. No monthly ceiling. Free sign-up."
 license = "MIT"
 readme = "README.md"
 homepage = "https://arrivamail.com"

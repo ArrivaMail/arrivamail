@@ -634,6 +634,8 @@ impl ArrivaMail {
                     })
                 }));
             }
+            // If the server answered early, pause before asking again.
+            tokio::time::sleep(Duration::from_secs(1)).await;
         }
     }
 

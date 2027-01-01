@@ -215,6 +215,8 @@ module ArrivaMail
         last = result
         cursor = result["cursor"] if result.is_a?(Hash) && result["cursor"]
         break if monotonic >= deadline
+
+        sleep 1 # If the server answered early, pause before asking again.
       end
       last || { "status" => "timeout", "waited_ms" => timeout * 1000,
                 "for" => want, "cursor" => cursor }

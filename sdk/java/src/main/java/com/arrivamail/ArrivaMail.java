@@ -79,7 +79,7 @@ public final class ArrivaMail {
     }
 
     /** Client version, sent in the User-Agent header. */
-    public static final String VERSION = "0.2.0";
+    public static final String VERSION = "0.2.1";
 
     private static boolean isSecure(String raw) {
         try {
@@ -365,6 +365,13 @@ public final class ArrivaMail {
                 return last != null
                         ? WaitResult.from(last, o.forTarget)
                         : WaitResult.timeout(timeout * 1000, o.forTarget, cursor);
+            }
+            // If the server answered early, pause before asking again.
+            try {
+                Thread.sleep(1000);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                return WaitResult.from(last, o.forTarget);
             }
         }
     }

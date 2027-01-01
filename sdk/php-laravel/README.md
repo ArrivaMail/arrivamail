@@ -25,4 +25,14 @@ Mail::mailer('arrivamail')->to($user)->send(new WelcomeMail());
 $code = app(\ArrivaMail\Client::class)->waitForCode($inboxId)['code'];
 ```
 
+Reply-To, cc, bcc, attachments and embedded pictures are sent. Works with Laravel 10, 11, 12 and 13.
+
+New accounts deliver up to one email a second for their first seven days. From our shared domain, the first email to each new recipient waits for your approval. For password resets and other mail to your users, [verify your own domain](https://arrivamail.com/docs/domains) first: mail from it goes straight out.
+
+## Prices
+
+Free: 3,000 emails a month. 50,000 for $16, 100,000 for $28, 200,000 for $69. Email addresses are free on every plan. [All prices](https://arrivamail.com/pricing)
+
+[Website](https://arrivamail.com) · [Docs](https://arrivamail.com/docs/laravel) · [Full API](https://api.arrivamail.com/openapi.json) · support@arrivamail.com
+
 MIT license.

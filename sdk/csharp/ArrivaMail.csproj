@@ -6,7 +6,7 @@
     <Nullable>enable</Nullable>
     <LangVersion>latest</LangVersion>
     <PackageId>ArrivaMail</PackageId>
-    <Version>0.2.1</Version>
+    <Version>0.2.2</Version>
     <Authors>ArrivaMail</Authors>
     <Description>ArrivaMail for .NET. Unlimited email addresses. Send unlimited emails. No daily limit. No monthly ceiling. Free sign-up.</Description>
     <PackageIcon>icon.png</PackageIcon>

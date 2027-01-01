@@ -100,7 +100,7 @@ public sealed class ArrivaMailClient : IDisposable
     {
         using var request = new HttpRequestMessage(method, BaseUrl + path);
         request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", _apiKey);
-        request.Headers.TryAddWithoutValidation("User-Agent", "arrivamail-dotnet/0.2.1");
+        request.Headers.TryAddWithoutValidation("User-Agent", "arrivamail-dotnet/0.2.2");
         if (!string.IsNullOrEmpty(idempotencyKey))
             request.Headers.TryAddWithoutValidation("Idempotency-Key", idempotencyKey);
         if (body is not null)

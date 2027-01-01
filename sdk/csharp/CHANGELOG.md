@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.2
+
+- The ArrivaMail logo shows on the nuget.org page.
+
 ## 0.2.1
 
 - Waiting for mail pauses for a second before asking again if the server answers early.

@@ -1,4 +1,4 @@
-<img src="https://arrivamail.com/logo-512.png" alt="ArrivaMail" width="96">
+![ArrivaMail](https://raw.githubusercontent.com/ArrivaMail/arrivamail/main/sdk/csharp/logo-96.png)
 
 # ArrivaMail for .NET (C#)
 

@@ -166,6 +166,23 @@ Every plan has unlimited email addresses at no extra cost. Sent and received ema
 
 A completed verification job costs $0.01. Timeouts and refusals are never charged.
 
+### ArrivaMail vs Resend, AgentMail, SendGrid, Postmark
+
+|  | ArrivaMail | Resend | AgentMail | SendGrid | Postmark |
+|---|---|---|---|---|---|
+| Free plan | 3,000 emails a month, no daily limit | 3,000 a month, 100 a day | 3,000 a month, 100 a day | No, 60-day trial, 100 a day during the trial | 100 a month |
+| 50,000 emails a month | $16 | $20 | $100 ($20 + $80) | $19.95 | $55 |
+| 100,000 emails a month | $28 | $35 | $200 | $34.95 | $115 |
+
+|  | ArrivaMail | Resend | AgentMail |
+|---|---|---|---|
+| Email addresses that send and receive | Unlimited, $0 each | 3 | 3 / 10 / 150 |
+| Extra inbox rent | $0 | $1 | $1 |
+
+Checked January 1, 2027. Confirm current details on each company's site.
+
+New accounts deliver up to one email a second for the first 7 days. Everything you send is accepted and queued.
+
 ## Acceptable use
 
 Transactional email, agent email, and marketing campaigns and newsletters to people who agreed to get them. No cold outreach and no purchased lists; suppressions are honoured immediately; abuse is paused automatically. Full rules at [arrivamail.com](https://arrivamail.com).
